@@ -1,0 +1,868 @@
+{
+  "dataset": {
+    "dataset_id": "synthetic-nse-earnings-v1",
+    "kind": "synthetic",
+    "source": "Crowd Signal fictional earnings scenarios and minute boundary prices",
+    "use_reference": "Original synthetic fixture for the public demo. No exchange prices or issuer disclosures.",
+    "benchmark": "SYNTHETIC-MARKET"
+  },
+  "watchlist": [
+    "RELIANCE.NS",
+    "TCS.NS",
+    "INFY.NS",
+    "HDFCBANK.NS",
+    "ICICIBANK.NS"
+  ],
+  "method": "next-minute-open-to-60-minute-close-v1",
+  "model_version": "nse-keyword-crowd-v1",
+  "stance_band": 0.1,
+  "return_band_pct": "0.10",
+  "holdout_start": "2025-04-09",
+  "screened_out": [
+    {
+      "event_id": "example-screened-future-tcs",
+      "ticker": "TCS.NS",
+      "reason": "source_unavailable_at_forecast"
+    }
+  ],
+  "metrics": {
+    "all": {
+      "eligible": 20,
+      "scored": 18,
+      "unavailable": 2,
+      "benchmark_scored": 14,
+      "models": {
+        "always_flat": {
+          "correct": 3,
+          "total": 18
+        },
+        "catalyst_only": {
+          "correct": 9,
+          "total": 18
+        },
+        "crowd": {
+          "correct": 9,
+          "total": 18
+        }
+      }
+    },
+    "earlier": {
+      "eligible": 10,
+      "scored": 9,
+      "unavailable": 1,
+      "benchmark_scored": 9,
+      "models": {
+        "always_flat": {
+          "correct": 1,
+          "total": 9
+        },
+        "catalyst_only": {
+          "correct": 6,
+          "total": 9
+        },
+        "crowd": {
+          "correct": 6,
+          "total": 9
+        }
+      }
+    },
+    "holdout": {
+      "eligible": 10,
+      "scored": 9,
+      "unavailable": 1,
+      "benchmark_scored": 5,
+      "models": {
+        "always_flat": {
+          "correct": 2,
+          "total": 9
+        },
+        "catalyst_only": {
+          "correct": 3,
+          "total": 9
+        },
+        "crowd": {
+          "correct": 3,
+          "total": 9
+        }
+      }
+    }
+  },
+  "events": [
+    {
+      "event_id": "example-2025-04-07-hdfcbank.ns",
+      "ticker": "HDFCBANK.NS",
+      "catalyst": "Earnings beat by 5%, but management lowered the outlook.",
+      "source": "Fictional release written for the demo",
+      "available_at": "2025-04-07T09:28:00+05:30",
+      "forecast_at": "2025-04-07T09:30:15+05:30",
+      "seed": 1379629352,
+      "model_version": "nse-keyword-crowd-v1",
+      "catalyst_bias": 0.55,
+      "crowd_stance": 0.7627,
+      "forecast_id": "49cdd412e877be00d46f2ace2e251d3abe9f5d7f75a18192ec53152543781beb",
+      "directions": {
+        "always_flat": "flat",
+        "catalyst_only": "up",
+        "crowd": "up"
+      },
+      "cohort": "earlier",
+      "outcome": {
+        "method": "next-minute-open-to-60-minute-close-v1",
+        "entry_at": "2025-04-07T09:31:00+05:30",
+        "outcome_at": "2025-04-07T10:31:00+05:30",
+        "status": "scored",
+        "entry_price": "1800",
+        "outcome_price": "1804.86",
+        "return_pct": "0.2700",
+        "direction": "up",
+        "excess_return_pp": "-0.0500",
+        "label": "up"
+      },
+      "benchmark": {
+        "method": "next-minute-open-to-60-minute-close-v1",
+        "entry_at": "2025-04-07T09:31:00+05:30",
+        "outcome_at": "2025-04-07T10:31:00+05:30",
+        "status": "scored",
+        "entry_price": "22500",
+        "outcome_price": "22572.00",
+        "return_pct": "0.3200",
+        "direction": "up"
+      }
+    },
+    {
+      "event_id": "example-2025-04-07-icicibank.ns",
+      "ticker": "ICICIBANK.NS",
+      "catalyst": "Quarterly earnings miss by 6% with weaker loan growth.",
+      "source": "Fictional release written for the demo",
+      "available_at": "2025-04-07T09:28:00+05:30",
+      "forecast_at": "2025-04-07T09:30:15+05:30",
+      "seed": 4276484360,
+      "model_version": "nse-keyword-crowd-v1",
+      "catalyst_bias": -0.55,
+      "crowd_stance": -0.745111,
+      "forecast_id": "af650ae11aa0b7d26393fac14a089cb75cb5dcc2db21a6d8b547c9dc530a2799",
+      "directions": {
+        "always_flat": "flat",
+        "catalyst_only": "down",
+        "crowd": "down"
+      },
+      "cohort": "earlier",
+      "outcome": {
+        "method": "next-minute-open-to-60-minute-close-v1",
+        "entry_at": "2025-04-07T09:31:00+05:30",
+        "outcome_at": "2025-04-07T10:31:00+05:30",
+        "status": "scored",
+        "entry_price": "1300",
+        "outcome_price": "1295.19",
+        "return_pct": "-0.3700",
+        "direction": "down",
+        "excess_return_pp": "-0.6900",
+        "label": "down"
+      },
+      "benchmark": {
+        "method": "next-minute-open-to-60-minute-close-v1",
+        "entry_at": "2025-04-07T09:31:00+05:30",
+        "outcome_at": "2025-04-07T10:31:00+05:30",
+        "status": "scored",
+        "entry_price": "22500",
+        "outcome_price": "22572.00",
+        "return_pct": "0.3200",
+        "direction": "up"
+      }
+    },
+    {
+      "event_id": "example-2025-04-07-infy.ns",
+      "ticker": "INFY.NS",
+      "catalyst": "Quarterly results matched expectations and guidance unchanged.",
+      "source": "Fictional release written for the demo",
+      "available_at": "2025-04-07T09:28:00+05:30",
+      "forecast_at": "2025-04-07T09:30:15+05:30",
+      "seed": 3935575334,
+      "model_version": "nse-keyword-crowd-v1",
+      "catalyst_bias": 0.0,
+      "crowd_stance": 0.008991,
+      "forecast_id": "8b0da9ca7e4ccd7fb1768580b3020cad074ed82c5ba3a85a8c122028afa63d99",
+      "directions": {
+        "always_flat": "flat",
+        "catalyst_only": "flat",
+        "crowd": "flat"
+      },
+      "cohort": "earlier",
+      "outcome": {
+        "method": "next-minute-open-to-60-minute-close-v1",
+        "entry_at": "2025-04-07T09:31:00+05:30",
+        "outcome_at": "2025-04-07T10:31:00+05:30",
+        "status": "scored",
+        "entry_price": "1750",
+        "outcome_price": "1750.35",
+        "return_pct": "0.0200",
+        "direction": "up",
+        "excess_return_pp": "-0.3000",
+        "label": "flat"
+      },
+      "benchmark": {
+        "method": "next-minute-open-to-60-minute-close-v1",
+        "entry_at": "2025-04-07T09:31:00+05:30",
+        "outcome_at": "2025-04-07T10:31:00+05:30",
+        "status": "scored",
+        "entry_price": "22500",
+        "outcome_price": "22572.00",
+        "return_pct": "0.3200",
+        "direction": "up"
+      }
+    },
+    {
+      "event_id": "example-2025-04-07-reliance.ns",
+      "ticker": "RELIANCE.NS",
+      "catalyst": "Earnings beat by 8% and full-year guidance raised.",
+      "source": "Fictional release written for the demo",
+      "available_at": "2025-04-07T09:28:00+05:30",
+      "forecast_at": "2025-04-07T09:30:15+05:30",
+      "seed": 4246612679,
+      "model_version": "nse-keyword-crowd-v1",
+      "catalyst_bias": 0.55,
+      "crowd_stance": 0.687406,
+      "forecast_id": "5ec7c31a11b791772639771e2055efc51bfce903957ed6b23e814f8d760fd5fc",
+      "directions": {
+        "always_flat": "flat",
+        "catalyst_only": "up",
+        "crowd": "up"
+      },
+      "cohort": "earlier",
+      "outcome": {
+        "method": "next-minute-open-to-60-minute-close-v1",
+        "entry_at": "2025-04-07T09:31:00+05:30",
+        "outcome_at": "2025-04-07T10:31:00+05:30",
+        "status": "scored",
+        "entry_price": "1250",
+        "outcome_price": "1264.00",
+        "return_pct": "1.1200",
+        "direction": "up",
+        "excess_return_pp": "0.8000",
+        "label": "up"
+      },
+      "benchmark": {
+        "method": "next-minute-open-to-60-minute-close-v1",
+        "entry_at": "2025-04-07T09:31:00+05:30",
+        "outcome_at": "2025-04-07T10:31:00+05:30",
+        "status": "scored",
+        "entry_price": "22500",
+        "outcome_price": "22572.00",
+        "return_pct": "0.3200",
+        "direction": "up"
+      }
+    },
+    {
+      "event_id": "example-2025-04-07-tcs.ns",
+      "ticker": "TCS.NS",
+      "catalyst": "Earnings miss by 9% and management lowered guidance.",
+      "source": "Fictional release written for the demo",
+      "available_at": "2025-04-07T09:28:00+05:30",
+      "forecast_at": "2025-04-07T09:30:15+05:30",
+      "seed": 3953993353,
+      "model_version": "nse-keyword-crowd-v1",
+      "catalyst_bias": -0.55,
+      "crowd_stance": -0.770404,
+      "forecast_id": "79fb899eedf3ae4ae736161294e0da286ca278e47a11c3f1441b949d5529ceae",
+      "directions": {
+        "always_flat": "flat",
+        "catalyst_only": "down",
+        "crowd": "down"
+      },
+      "cohort": "earlier",
+      "outcome": {
+        "method": "next-minute-open-to-60-minute-close-v1",
+        "entry_at": "2025-04-07T09:31:00+05:30",
+        "outcome_at": "2025-04-07T10:31:00+05:30",
+        "status": "scored",
+        "entry_price": "3400",
+        "outcome_price": "3377.22",
+        "return_pct": "-0.6700",
+        "direction": "down",
+        "excess_return_pp": "-0.9900",
+        "label": "down"
+      },
+      "benchmark": {
+        "method": "next-minute-open-to-60-minute-close-v1",
+        "entry_at": "2025-04-07T09:31:00+05:30",
+        "outcome_at": "2025-04-07T10:31:00+05:30",
+        "status": "scored",
+        "entry_price": "22500",
+        "outcome_price": "22572.00",
+        "return_pct": "0.3200",
+        "direction": "up"
+      }
+    },
+    {
+      "event_id": "example-2025-04-08-hdfcbank.ns",
+      "ticker": "HDFCBANK.NS",
+      "catalyst": "Quarterly earnings miss by 6% with weaker loan growth.",
+      "source": "Fictional release written for the demo",
+      "available_at": "2025-04-08T09:28:00+05:30",
+      "forecast_at": "2025-04-08T09:30:15+05:30",
+      "seed": 2590102503,
+      "model_version": "nse-keyword-crowd-v1",
+      "catalyst_bias": -0.55,
+      "crowd_stance": -0.744348,
+      "forecast_id": "018c8465132186c37cd4f8f48d7e54da1657dc335ce0fcd8c9a12d08b8932e94",
+      "directions": {
+        "always_flat": "flat",
+        "catalyst_only": "down",
+        "crowd": "down"
+      },
+      "cohort": "earlier",
+      "outcome": {
+        "method": "next-minute-open-to-60-minute-close-v1",
+        "entry_at": "2025-04-08T09:31:00+05:30",
+        "outcome_at": "2025-04-08T10:31:00+05:30",
+        "status": "scored",
+        "entry_price": "1805",
+        "outcome_price": "1819.62",
+        "return_pct": "0.8100",
+        "direction": "up",
+        "excess_return_pp": "0.9900",
+        "label": "up"
+      },
+      "benchmark": {
+        "method": "next-minute-open-to-60-minute-close-v1",
+        "entry_at": "2025-04-08T09:31:00+05:30",
+        "outcome_at": "2025-04-08T10:31:00+05:30",
+        "status": "scored",
+        "entry_price": "22500",
+        "outcome_price": "22459.50",
+        "return_pct": "-0.1800",
+        "direction": "down"
+      }
+    },
+    {
+      "event_id": "example-2025-04-08-icicibank.ns",
+      "ticker": "ICICIBANK.NS",
+      "catalyst": "Earnings beat by 8% and full-year guidance raised.",
+      "source": "Fictional release written for the demo",
+      "available_at": "2025-04-08T09:28:00+05:30",
+      "forecast_at": "2025-04-08T09:30:15+05:30",
+      "seed": 1060193984,
+      "model_version": "nse-keyword-crowd-v1",
+      "catalyst_bias": 0.55,
+      "crowd_stance": 0.758623,
+      "forecast_id": "50d370713ed367e91a328001f37c6d640aca89b538de3bd9d502fb9a63f1965c",
+      "directions": {
+        "always_flat": "flat",
+        "catalyst_only": "up",
+        "crowd": "up"
+      },
+      "cohort": "earlier",
+      "outcome": {
+        "method": "next-minute-open-to-60-minute-close-v1",
+        "entry_at": "2025-04-08T09:31:00+05:30",
+        "outcome_at": "2025-04-08T10:31:00+05:30",
+        "status": "scored",
+        "entry_price": "1305",
+        "outcome_price": "1303.43",
+        "return_pct": "-0.1203",
+        "direction": "down",
+        "excess_return_pp": "0.0597",
+        "label": "down"
+      },
+      "benchmark": {
+        "method": "next-minute-open-to-60-minute-close-v1",
+        "entry_at": "2025-04-08T09:31:00+05:30",
+        "outcome_at": "2025-04-08T10:31:00+05:30",
+        "status": "scored",
+        "entry_price": "22500",
+        "outcome_price": "22459.50",
+        "return_pct": "-0.1800",
+        "direction": "down"
+      }
+    },
+    {
+      "event_id": "example-2025-04-08-infy.ns",
+      "ticker": "INFY.NS",
+      "catalyst": "Earnings beat by 5%, but management lowered the outlook.",
+      "source": "Fictional release written for the demo",
+      "available_at": "2025-04-08T09:28:00+05:30",
+      "forecast_at": "2025-04-08T09:30:15+05:30",
+      "seed": 181076808,
+      "model_version": "nse-keyword-crowd-v1",
+      "catalyst_bias": 0.55,
+      "crowd_stance": 0.704347,
+      "forecast_id": "8aa69a9bf2f76de58a4e3fa5d9de38c3380adfb5ade4d0080c6e686c2fc887e2",
+      "directions": {
+        "always_flat": "flat",
+        "catalyst_only": "up",
+        "crowd": "up"
+      },
+      "cohort": "earlier",
+      "outcome": {
+        "method": "next-minute-open-to-60-minute-close-v1",
+        "entry_at": "2025-04-08T09:31:00+05:30",
+        "outcome_at": "2025-04-08T10:31:00+05:30",
+        "status": "unavailable",
+        "reason": "boundary_candle_missing"
+      },
+      "benchmark": null
+    },
+    {
+      "event_id": "example-2025-04-08-reliance.ns",
+      "ticker": "RELIANCE.NS",
+      "catalyst": "Earnings miss by 9% and management lowered guidance.",
+      "source": "Fictional release written for the demo",
+      "available_at": "2025-04-08T09:28:00+05:30",
+      "forecast_at": "2025-04-08T09:30:15+05:30",
+      "seed": 2149278282,
+      "model_version": "nse-keyword-crowd-v1",
+      "catalyst_bias": -0.55,
+      "crowd_stance": -0.769276,
+      "forecast_id": "b8167aa725a7f4a9dcd53d15f46afc7973fa485b44bef353c4a59dc70e44d50c",
+      "directions": {
+        "always_flat": "flat",
+        "catalyst_only": "down",
+        "crowd": "down"
+      },
+      "cohort": "earlier",
+      "outcome": {
+        "method": "next-minute-open-to-60-minute-close-v1",
+        "entry_at": "2025-04-08T09:31:00+05:30",
+        "outcome_at": "2025-04-08T10:31:00+05:30",
+        "status": "scored",
+        "entry_price": "1255",
+        "outcome_price": "1251.49",
+        "return_pct": "-0.2797",
+        "direction": "down",
+        "excess_return_pp": "-0.0997",
+        "label": "down"
+      },
+      "benchmark": {
+        "method": "next-minute-open-to-60-minute-close-v1",
+        "entry_at": "2025-04-08T09:31:00+05:30",
+        "outcome_at": "2025-04-08T10:31:00+05:30",
+        "status": "scored",
+        "entry_price": "22500",
+        "outcome_price": "22459.50",
+        "return_pct": "-0.1800",
+        "direction": "down"
+      }
+    },
+    {
+      "event_id": "example-2025-04-08-tcs.ns",
+      "ticker": "TCS.NS",
+      "catalyst": "Quarterly results matched expectations and guidance unchanged.",
+      "source": "Fictional release written for the demo",
+      "available_at": "2025-04-08T09:28:00+05:30",
+      "forecast_at": "2025-04-08T09:30:15+05:30",
+      "seed": 2721869562,
+      "model_version": "nse-keyword-crowd-v1",
+      "catalyst_bias": 0.0,
+      "crowd_stance": -0.017328,
+      "forecast_id": "dd19f1138c3cbc2b424fc3cba698ee9447e6d969b39ced6d24c537bf692453f7",
+      "directions": {
+        "always_flat": "flat",
+        "catalyst_only": "flat",
+        "crowd": "flat"
+      },
+      "cohort": "earlier",
+      "outcome": {
+        "method": "next-minute-open-to-60-minute-close-v1",
+        "entry_at": "2025-04-08T09:31:00+05:30",
+        "outcome_at": "2025-04-08T10:31:00+05:30",
+        "status": "scored",
+        "entry_price": "3405",
+        "outcome_price": "3418.96",
+        "return_pct": "0.4100",
+        "direction": "up",
+        "excess_return_pp": "0.5900",
+        "label": "up"
+      },
+      "benchmark": {
+        "method": "next-minute-open-to-60-minute-close-v1",
+        "entry_at": "2025-04-08T09:31:00+05:30",
+        "outcome_at": "2025-04-08T10:31:00+05:30",
+        "status": "scored",
+        "entry_price": "22500",
+        "outcome_price": "22459.50",
+        "return_pct": "-0.1800",
+        "direction": "down"
+      }
+    },
+    {
+      "event_id": "example-2025-04-09-hdfcbank.ns",
+      "ticker": "HDFCBANK.NS",
+      "catalyst": "Earnings beat by 8% and full-year guidance raised.",
+      "source": "Fictional release written for the demo",
+      "available_at": "2025-04-09T09:28:00+05:30",
+      "forecast_at": "2025-04-09T09:30:15+05:30",
+      "seed": 804240978,
+      "model_version": "nse-keyword-crowd-v1",
+      "catalyst_bias": 0.55,
+      "crowd_stance": 0.73215,
+      "forecast_id": "31d1d4bdb4a76f7d1004a775e68955dfc2f3e12deba32f4825707dc519c2f1f8",
+      "directions": {
+        "always_flat": "flat",
+        "catalyst_only": "up",
+        "crowd": "up"
+      },
+      "cohort": "holdout",
+      "outcome": {
+        "method": "next-minute-open-to-60-minute-close-v1",
+        "entry_at": "2025-04-09T09:31:00+05:30",
+        "outcome_at": "2025-04-09T10:31:00+05:30",
+        "status": "scored",
+        "entry_price": "1810",
+        "outcome_price": "1810.18",
+        "return_pct": "0.0099",
+        "direction": "up",
+        "label": "flat"
+      },
+      "benchmark": {
+        "method": "next-minute-open-to-60-minute-close-v1",
+        "entry_at": "2025-04-09T09:31:00+05:30",
+        "outcome_at": "2025-04-09T10:31:00+05:30",
+        "status": "unavailable",
+        "reason": "boundary_candle_missing"
+      }
+    },
+    {
+      "event_id": "example-2025-04-09-infy.ns",
+      "ticker": "INFY.NS",
+      "catalyst": "Quarterly earnings miss by 6% with weaker loan growth.",
+      "source": "Fictional release written for the demo",
+      "available_at": "2025-04-09T09:28:00+05:30",
+      "forecast_at": "2025-04-09T09:30:15+05:30",
+      "seed": 2837549080,
+      "model_version": "nse-keyword-crowd-v1",
+      "catalyst_bias": -0.55,
+      "crowd_stance": -0.767099,
+      "forecast_id": "9136659d901b004e29333b6979201012ac6d077614ab2393d6112704a5458b41",
+      "directions": {
+        "always_flat": "flat",
+        "catalyst_only": "down",
+        "crowd": "down"
+      },
+      "cohort": "holdout",
+      "outcome": {
+        "method": "next-minute-open-to-60-minute-close-v1",
+        "entry_at": "2025-04-09T09:31:00+05:30",
+        "outcome_at": "2025-04-09T10:31:00+05:30",
+        "status": "scored",
+        "entry_price": "1760",
+        "outcome_price": "1762.82",
+        "return_pct": "0.1602",
+        "direction": "up",
+        "label": "up"
+      },
+      "benchmark": {
+        "method": "next-minute-open-to-60-minute-close-v1",
+        "entry_at": "2025-04-09T09:31:00+05:30",
+        "outcome_at": "2025-04-09T10:31:00+05:30",
+        "status": "unavailable",
+        "reason": "boundary_candle_missing"
+      }
+    },
+    {
+      "event_id": "example-2025-04-09-reliance.ns",
+      "ticker": "RELIANCE.NS",
+      "catalyst": "Quarterly results matched expectations and guidance unchanged.",
+      "source": "Fictional release written for the demo",
+      "available_at": "2025-04-09T09:28:00+05:30",
+      "forecast_at": "2025-04-09T09:30:15+05:30",
+      "seed": 1596380680,
+      "model_version": "nse-keyword-crowd-v1",
+      "catalyst_bias": 0.0,
+      "crowd_stance": -0.030579,
+      "forecast_id": "f88bc4c6ee368ff379054517de760b4ea755d05ef6eb84b43369422ed8658e55",
+      "directions": {
+        "always_flat": "flat",
+        "catalyst_only": "flat",
+        "crowd": "flat"
+      },
+      "cohort": "holdout",
+      "outcome": {
+        "method": "next-minute-open-to-60-minute-close-v1",
+        "entry_at": "2025-04-09T09:31:00+05:30",
+        "outcome_at": "2025-04-09T10:31:00+05:30",
+        "status": "scored",
+        "entry_price": "1260",
+        "outcome_price": "1267.31",
+        "return_pct": "0.5802",
+        "direction": "up",
+        "label": "up"
+      },
+      "benchmark": {
+        "method": "next-minute-open-to-60-minute-close-v1",
+        "entry_at": "2025-04-09T09:31:00+05:30",
+        "outcome_at": "2025-04-09T10:31:00+05:30",
+        "status": "unavailable",
+        "reason": "boundary_candle_missing"
+      }
+    },
+    {
+      "event_id": "example-2025-04-09-tcs.ns",
+      "ticker": "TCS.NS",
+      "catalyst": "Earnings beat by 5%, but management lowered the outlook.",
+      "source": "Fictional release written for the demo",
+      "available_at": "2025-04-09T09:28:00+05:30",
+      "forecast_at": "2025-04-09T09:30:15+05:30",
+      "seed": 860362989,
+      "model_version": "nse-keyword-crowd-v1",
+      "catalyst_bias": 0.55,
+      "crowd_stance": 0.727491,
+      "forecast_id": "d04cbeb740cc2c397a3edc9f68b8ebb78e619110b7efd98d3a359dcec41b51bd",
+      "directions": {
+        "always_flat": "flat",
+        "catalyst_only": "up",
+        "crowd": "up"
+      },
+      "cohort": "holdout",
+      "outcome": {
+        "method": "next-minute-open-to-60-minute-close-v1",
+        "entry_at": "2025-04-09T09:31:00+05:30",
+        "outcome_at": "2025-04-09T10:31:00+05:30",
+        "status": "scored",
+        "entry_price": "3410",
+        "outcome_price": "3396.70",
+        "return_pct": "-0.3900",
+        "direction": "down",
+        "label": "down"
+      },
+      "benchmark": {
+        "method": "next-minute-open-to-60-minute-close-v1",
+        "entry_at": "2025-04-09T09:31:00+05:30",
+        "outcome_at": "2025-04-09T10:31:00+05:30",
+        "status": "unavailable",
+        "reason": "boundary_candle_missing"
+      }
+    },
+    {
+      "event_id": "example-2025-04-09-icicibank.ns",
+      "ticker": "ICICIBANK.NS",
+      "catalyst": "Earnings miss by 9% and management lowered guidance.",
+      "source": "Fictional release written for the demo",
+      "available_at": "2025-04-09T09:28:00+05:30",
+      "forecast_at": "2025-04-09T14:49:15+05:30",
+      "seed": 3518899510,
+      "model_version": "nse-keyword-crowd-v1",
+      "catalyst_bias": -0.55,
+      "crowd_stance": -0.791555,
+      "forecast_id": "3acfdcaf8483518a0ff8c21e1eead98378741dd1131d2737a1aa11228762a17c",
+      "directions": {
+        "always_flat": "flat",
+        "catalyst_only": "down",
+        "crowd": "down"
+      },
+      "cohort": "holdout",
+      "outcome": {
+        "method": "next-minute-open-to-60-minute-close-v1",
+        "entry_at": "2025-04-09T14:50:00+05:30",
+        "outcome_at": "2025-04-09T15:50:00+05:30",
+        "status": "unavailable",
+        "reason": "insufficient_session_time"
+      },
+      "benchmark": null
+    },
+    {
+      "event_id": "example-2025-04-10-hdfcbank.ns",
+      "ticker": "HDFCBANK.NS",
+      "catalyst": "Profits fell after provisions increased.",
+      "source": "Fictional release written for the demo",
+      "available_at": "2025-04-10T09:28:00+05:30",
+      "forecast_at": "2025-04-10T09:30:15+05:30",
+      "seed": 3686715985,
+      "model_version": "nse-keyword-crowd-v1",
+      "catalyst_bias": 0.0,
+      "crowd_stance": -0.014455,
+      "forecast_id": "b15bfcbc48401727bb89b5ea1d739d1d80802580a4eb1afc58d204e1856db015",
+      "directions": {
+        "always_flat": "flat",
+        "catalyst_only": "flat",
+        "crowd": "flat"
+      },
+      "cohort": "holdout",
+      "outcome": {
+        "method": "next-minute-open-to-60-minute-close-v1",
+        "entry_at": "2025-04-10T09:31:00+05:30",
+        "outcome_at": "2025-04-10T10:31:00+05:30",
+        "status": "scored",
+        "entry_price": "1800",
+        "outcome_price": "1788.30",
+        "return_pct": "-0.6500",
+        "direction": "down",
+        "excess_return_pp": "-0.6000",
+        "label": "down"
+      },
+      "benchmark": {
+        "method": "next-minute-open-to-60-minute-close-v1",
+        "entry_at": "2025-04-10T09:31:00+05:30",
+        "outcome_at": "2025-04-10T10:31:00+05:30",
+        "status": "scored",
+        "entry_price": "22800",
+        "outcome_price": "22788.60",
+        "return_pct": "-0.0500",
+        "direction": "down"
+      }
+    },
+    {
+      "event_id": "example-2025-04-10-icicibank.ns",
+      "ticker": "ICICIBANK.NS",
+      "catalyst": "Management maintains the outlook.",
+      "source": "Fictional release written for the demo",
+      "available_at": "2025-04-10T09:28:00+05:30",
+      "forecast_at": "2025-04-10T09:30:15+05:30",
+      "seed": 3277928230,
+      "model_version": "nse-keyword-crowd-v1",
+      "catalyst_bias": 0.0,
+      "crowd_stance": -0.022718,
+      "forecast_id": "2d6a56313e41435279f4b35c127fc2768efc24c8f4f564fb61e8a15051749e4e",
+      "directions": {
+        "always_flat": "flat",
+        "catalyst_only": "flat",
+        "crowd": "flat"
+      },
+      "cohort": "holdout",
+      "outcome": {
+        "method": "next-minute-open-to-60-minute-close-v1",
+        "entry_at": "2025-04-10T09:31:00+05:30",
+        "outcome_at": "2025-04-10T10:31:00+05:30",
+        "status": "scored",
+        "entry_price": "2000",
+        "outcome_price": "2000.80",
+        "return_pct": "0.0400",
+        "direction": "up",
+        "excess_return_pp": "0.0900",
+        "label": "flat"
+      },
+      "benchmark": {
+        "method": "next-minute-open-to-60-minute-close-v1",
+        "entry_at": "2025-04-10T09:31:00+05:30",
+        "outcome_at": "2025-04-10T10:31:00+05:30",
+        "status": "scored",
+        "entry_price": "22800",
+        "outcome_price": "22788.60",
+        "return_pct": "-0.0500",
+        "direction": "down"
+      }
+    },
+    {
+      "event_id": "example-2025-04-10-infy.ns",
+      "ticker": "INFY.NS",
+      "catalyst": "Earnings beat by 6%.",
+      "source": "Fictional release written for the demo",
+      "available_at": "2025-04-10T09:28:00+05:30",
+      "forecast_at": "2025-04-10T09:30:15+05:30",
+      "seed": 1410058086,
+      "model_version": "nse-keyword-crowd-v1",
+      "catalyst_bias": 0.55,
+      "crowd_stance": 0.735745,
+      "forecast_id": "7a5005b6e2fe9b527b74a392262497cd6d43b1950863474e4b8193eaf02c1c73",
+      "directions": {
+        "always_flat": "flat",
+        "catalyst_only": "up",
+        "crowd": "up"
+      },
+      "cohort": "holdout",
+      "outcome": {
+        "method": "next-minute-open-to-60-minute-close-v1",
+        "entry_at": "2025-04-10T09:31:00+05:30",
+        "outcome_at": "2025-04-10T10:31:00+05:30",
+        "status": "scored",
+        "entry_price": "1600",
+        "outcome_price": "1606.72",
+        "return_pct": "0.4200",
+        "direction": "up",
+        "excess_return_pp": "0.4700",
+        "label": "up"
+      },
+      "benchmark": {
+        "method": "next-minute-open-to-60-minute-close-v1",
+        "entry_at": "2025-04-10T09:31:00+05:30",
+        "outcome_at": "2025-04-10T10:31:00+05:30",
+        "status": "scored",
+        "entry_price": "22800",
+        "outcome_price": "22788.60",
+        "return_pct": "-0.0500",
+        "direction": "down"
+      }
+    },
+    {
+      "event_id": "example-2025-04-10-reliance.ns",
+      "ticker": "RELIANCE.NS",
+      "catalyst": "Earnings in line with estimates.",
+      "source": "Fictional release written for the demo",
+      "available_at": "2025-04-10T09:28:00+05:30",
+      "forecast_at": "2025-04-10T09:30:15+05:30",
+      "seed": 658372272,
+      "model_version": "nse-keyword-crowd-v1",
+      "catalyst_bias": 0.0,
+      "crowd_stance": -0.005913,
+      "forecast_id": "0b3d95217753295d6cd3556683a39765b76c8b0c641c6e2256473f686fc57168",
+      "directions": {
+        "always_flat": "flat",
+        "catalyst_only": "flat",
+        "crowd": "flat"
+      },
+      "cohort": "holdout",
+      "outcome": {
+        "method": "next-minute-open-to-60-minute-close-v1",
+        "entry_at": "2025-04-10T09:31:00+05:30",
+        "outcome_at": "2025-04-10T10:31:00+05:30",
+        "status": "scored",
+        "entry_price": "1200",
+        "outcome_price": "1202.16",
+        "return_pct": "0.1800",
+        "direction": "up",
+        "excess_return_pp": "0.2300",
+        "label": "up"
+      },
+      "benchmark": {
+        "method": "next-minute-open-to-60-minute-close-v1",
+        "entry_at": "2025-04-10T09:31:00+05:30",
+        "outcome_at": "2025-04-10T10:31:00+05:30",
+        "status": "scored",
+        "entry_price": "22800",
+        "outcome_price": "22788.60",
+        "return_pct": "-0.0500",
+        "direction": "down"
+      }
+    },
+    {
+      "event_id": "example-2025-04-10-tcs.ns",
+      "ticker": "TCS.NS",
+      "catalyst": "Quarterly earnings miss by 7%.",
+      "source": "Fictional release written for the demo",
+      "available_at": "2025-04-10T09:28:00+05:30",
+      "forecast_at": "2025-04-10T09:30:15+05:30",
+      "seed": 3214215369,
+      "model_version": "nse-keyword-crowd-v1",
+      "catalyst_bias": -0.55,
+      "crowd_stance": -0.738067,
+      "forecast_id": "c44fe576b68c7fd76badc02229ac65f7af007c33160f5bef7e8d0b7b0e27dcbb",
+      "directions": {
+        "always_flat": "flat",
+        "catalyst_only": "down",
+        "crowd": "down"
+      },
+      "cohort": "holdout",
+      "outcome": {
+        "method": "next-minute-open-to-60-minute-close-v1",
+        "entry_at": "2025-04-10T09:31:00+05:30",
+        "outcome_at": "2025-04-10T10:31:00+05:30",
+        "status": "scored",
+        "entry_price": "1400",
+        "outcome_price": "1397.90",
+        "return_pct": "-0.1500",
+        "direction": "down",
+        "excess_return_pp": "-0.1000",
+        "label": "down"
+      },
+      "benchmark": {
+        "method": "next-minute-open-to-60-minute-close-v1",
+        "entry_at": "2025-04-10T09:31:00+05:30",
+        "outcome_at": "2025-04-10T10:31:00+05:30",
+        "status": "scored",
+        "entry_price": "22800",
+        "outcome_price": "22788.60",
+        "return_pct": "-0.0500",
+        "direction": "down"
+      }
+    }
+  ]
+}
