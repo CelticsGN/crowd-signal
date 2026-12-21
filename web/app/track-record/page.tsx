@@ -1,6 +1,7 @@
 "use client"
 
 import { useEffect, useState } from "react"
+import Link from "next/link"
 import { motion } from "framer-motion"
 import { Navbar } from "@/components/navbar"
 import { Footer } from "@/components/footer"
@@ -69,8 +70,11 @@ export default function TrackRecordPage() {
           <p className="text-[10px] tracking-[0.2em] uppercase text-muted-foreground mb-2">{"// TRACK_RECORD"}</p>
           <h1 className="font-pixel text-3xl lg:text-5xl tracking-tight">Legacy track record</h1>
           <p className="mt-3 text-sm text-muted-foreground max-w-3xl">
-            These runs were checked using a quote fetched 24–48 hours after creation. The table uses the original scoring method and is separate from earnings replay results.
+            These runs were checked using a quote fetched 24–48 hours after creation. The table uses the original scoring method.
           </p>
+          <Link href="/earnings/infosys-example#outcome" className="mt-3 inline-flex text-sm underline underline-offset-4">
+            See how the 60-minute replay is scored
+          </Link>
         </motion.section>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-5 mb-8">

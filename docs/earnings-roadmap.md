@@ -14,3 +14,8 @@ Use one Git commit per verified deliverable and a review branch for the sequence
 ## Phase updates
 
 - Phase 1. The homepage explains the flow in three steps. Earnings, the simulator and the legacy track record have distinct entry points. The simulator shows results before optional feed and chat details. A prefilled link gives users a chance to review the scenario before running it.
+- Phase 2. Anyone with the Infosys example link can follow the brief, see the four simulated trader groups and check the fictional move over exactly 60 minutes. The example can be rebuilt offline and it stays separate from the legacy track record. Support chat lives on its own page.
+
+## Rebuild the example
+
+Run `python -m scripts.dev.build_earnings_demo` from the project root with the existing Python requirements installed. The command uses the synthetic fixture in `data/fixtures` and writes the snapshot used by the static Next.js route. It does not request live quotes, save a simulation to Postgres, or call an LLM. Use `python -m unittest discover -s tests` to check the scoring boundaries and verify the published snapshot matches the generator.

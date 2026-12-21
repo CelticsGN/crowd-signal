@@ -1,0 +1,25 @@
+{
+  "ticker": "INFY.NS",
+  "company": "Infosys",
+  "currency": "INR",
+  "data_kind": "synthetic",
+  "forecast_at": "2025-01-15T09:30:20+05:30",
+  "seed": 45,
+  "catalyst": "Hypothetical Infosys earnings beat by 8%, but management lowers its full-year growth outlook.",
+  "watch": [
+    "Whether revenue and operating margin beat expectations",
+    "Whether management raises or lowers the full-year outlook",
+    "Whether large deals are converting into revenue"
+  ],
+  "research_links": [
+    {"label": "Infosys quarterly results", "url": "https://www.infosys.com/investors/reports-filings/quarterly-results.html"},
+    {"label": "NSE financial results", "url": "https://www.nseindia.com/companies-listing/corporate-filings-financial-results"}
+  ],
+  "sessions": [
+    {"opens_at": "2025-01-15T09:15:00+05:30", "closes_at": "2025-01-15T15:30:00+05:30"}
+  ],
+  "candles": [
+    {"starts_at": "2025-01-15T09:31:00+05:30", "open_price": "1800.00", "close_price": "1802.00"},
+    {"starts_at": "2025-01-15T10:30:00+05:30", "open_price": "1814.00", "close_price": "1818.00"}
+  ]
+}

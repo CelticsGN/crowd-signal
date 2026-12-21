@@ -10,10 +10,10 @@ export default function EarningsPage() {
         <h1 className="font-pixel text-4xl tracking-tight">NSE earnings</h1>
         <p className="max-w-2xl text-muted-foreground">
           The initial watchlist is Reliance Industries, TCS, Infosys, HDFC Bank, and ICICI Bank.
-          Start by exploring a hypothetical earnings catalyst in the simulator.
+          Start with the Infosys replay to see a brief, simulated reactions, and a measured outcome.
         </p>
-        <Link href="/simulate?ticker=INFY.NS&horizon=60" className="inline-flex bg-foreground px-4 py-2 font-mono text-sm text-background">
-          Explore an Infosys scenario
+        <Link href="/earnings/infosys-example" className="inline-flex bg-foreground px-4 py-2 font-mono text-sm text-background">
+          Open the Infosys replay
         </Link>
       </main>
       <Footer />

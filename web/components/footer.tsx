@@ -37,6 +37,7 @@ export function Footer() {
           {[
             { label: "Simulator", href: "/simulate" },
             { label: "Track record", href: "/track-record" },
+            { label: "Support", href: "/support" },
             { label: "GitHub", href: "https://github.com/CelticsGN/crowd-signal" },
           ].map((link, i) => (
             <motion.a
