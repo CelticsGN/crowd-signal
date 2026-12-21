@@ -5,7 +5,6 @@ import Link from "next/link"
 import { motion } from "framer-motion"
 import { Navbar } from "@/components/navbar"
 import { Footer } from "@/components/footer"
-import { AccuracyBadge } from "@/components/accuracy-badge"
 
 type RecentRunEntry = {
   ticker: string
@@ -67,30 +66,22 @@ export default function TrackRecordPage() {
           transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
           className="w-full border border-foreground/20 bg-background/75 backdrop-blur-sm p-6 mb-5"
         >
-          <p className="text-[10px] tracking-[0.2em] uppercase text-muted-foreground mb-2">{"// TRACK_RECORD"}</p>
-          <h1 className="font-pixel text-3xl lg:text-5xl tracking-tight">Legacy track record</h1>
+          <h1 className="font-pixel text-3xl lg:text-5xl tracking-tight">Prediction track record</h1>
           <p className="mt-3 text-sm text-muted-foreground max-w-3xl">
-            These runs were checked using a quote fetched 24–48 hours after creation. The table uses the original scoring method.
+            Verified real-market accuracy for the 60-minute NSE method is not available yet.
+            The backtest demo uses fictional events and prices.
           </p>
-          <Link href="/earnings/infosys-example#outcome" className="mt-3 inline-flex text-sm underline underline-offset-4">
-            See how the 60-minute replay is scored
+          <Link href="/earnings/backtest" className="mt-3 inline-flex text-sm underline underline-offset-4">
+            Open the five-stock backtest demo
           </Link>
         </motion.section>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-5 mb-8">
-          <AccuracyBadge />
-        </div>
-
-        <motion.section
-          initial={{ opacity: 0, y: 10 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, delay: 0.2 }}
-          className="w-full border border-foreground/20 bg-background/80 p-5"
-        >
-          <div className="flex items-center gap-4 mb-5">
-            <span className="text-[10px] tracking-[0.2em] uppercase text-muted-foreground">// RECENT_SCORED_RUNS</span>
-            <div className="flex-1 border-t border-border" />
-          </div>
+        <details className="w-full border border-foreground/20 bg-background/80 p-5">
+          <summary className="cursor-pointer font-mono text-sm">Legacy run history</summary>
+          <p className="mb-4 mt-3 max-w-3xl text-sm text-muted-foreground">
+            The original scorer selected runs created 24–48 hours earlier and used the price available when it ran.
+            These records use a different method from the 60-minute earnings evaluation.
+          </p>
 
           {loading ? (
             <div className="py-8 text-center">
@@ -135,7 +126,7 @@ export default function TrackRecordPage() {
                     return (
                       <tr key={`${run.ticker}-${run.created_at}-${i}`} className="border-b border-foreground/5 hover:bg-foreground/5 transition-colors">
                         <td className="py-3 px-3 text-muted-foreground">
-                          {new Date(run.created_at).toLocaleDateString(undefined, { month: "short", day: "numeric", hour: "2-digit", minute: "2-digit" })}
+                          {new Date(run.created_at).toLocaleDateString(undefined, { year: "numeric", month: "short", day: "numeric", hour: "2-digit", minute: "2-digit" })}
                         </td>
                         <td className="py-3 px-3 font-semibold text-foreground">{run.ticker}</td>
                         <td className={`py-3 px-3 font-bold ${actionColor}`}>{run.action}</td>
@@ -155,7 +146,7 @@ export default function TrackRecordPage() {
               </table>
             </div>
           )}
-        </motion.section>
+        </details>
       </main>
       <Footer />
     </div>

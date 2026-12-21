@@ -3,18 +3,17 @@
 from __future__ import annotations
 
 import logging
-import os
 import re
 from typing import Any
 
 from dotenv import load_dotenv
-from openai import OpenAI
+from openai import APIConnectionError, APIStatusError
+from engine.sim.llm_client import chat_session
 
 load_dotenv()
 
 logger = logging.getLogger(__name__)
 
-_MODEL = "llama-3.1-8b-instant"
 _TIMEOUT_SECONDS = 8.0
 _DISCLAIMER = "This is probabilistic simulation, not financial advice."
 
@@ -89,13 +88,6 @@ def _stance_key_for_persona(persona: str) -> str:
     if persona == "institutional":
         return "whale"
     return persona
-
-
-def _get_client() -> OpenAI | None:
-    api_key = os.getenv("GROQ_API_KEY", "").strip()
-    if not api_key:
-        return None
-    return OpenAI(api_key=api_key, base_url="https://api.groq.com/openai/v1", timeout=_TIMEOUT_SECONDS)
 
 
 def _fmt(value: Any) -> str:
@@ -212,8 +204,8 @@ def generate_crowd_narrative(
     verdict: dict[str, Any] | None = None,
 ) -> list[dict]:
     """Generate sequential short reactions from five vocal crowd agents."""
-    client = _get_client()
-    if client is None:
+    session = chat_session(timeout=_TIMEOUT_SECONDS)
+    if session is None:
         return []
 
     narrative: list[dict[str, Any]] = []
@@ -346,14 +338,12 @@ def generate_crowd_narrative(
             )
 
         try:
-            completion = client.chat.completions.create(
-                model=_MODEL,
+            completion = session.complete(
                 messages=[
                     {"role": "system", "content": system_prompt},
                     {"role": "user", "content": user_prompt},
                 ],
                 temperature=0.7,
-                max_tokens=140,
             )
             message = _extract_message(completion)
             if not message:
@@ -361,8 +351,7 @@ def generate_crowd_narrative(
             stance_key = _stance_key_for_persona(persona)
             stance = float(simulation_result.get("mean_stance", 0.0)) if persona == "narrator" else float(persona_stances.get(stance_key, 0.0))
             if persona != "narrator" and not _is_stance_consistent(message, stance):
-                corrected = client.chat.completions.create(
-                    model=_MODEL,
+                corrected = session.complete(
                     messages=[
                         {"role": "system", "content": base_system_prompt},
                         {
@@ -375,18 +364,20 @@ def generate_crowd_narrative(
                         },
                     ],
                     temperature=0.2,
-                    max_tokens=120,
                 )
                 corrected_message = _extract_message(corrected)
                 if corrected_message:
                     message = corrected_message
             if persona != "narrator" and not _is_stance_consistent(message, stance):
-                logger.error("[NARRATOR] %s: Groq call failed - inconsistent stance output", agent_id)
+                logger.warning("[NARRATOR] %s: inconsistent stance output", agent_id)
                 continue
             if persona == "narrator":
                 message = _ensure_disclaimer(message)
+        except (APIConnectionError, APIStatusError) as exc:
+            logger.warning("[NARRATOR] %s: provider unavailable (%s)", agent_id, type(exc).__name__)
+            break
         except Exception as exc:  # noqa: BLE001
-            logger.error("[NARRATOR] %s: Groq call failed - %s", agent_id, str(exc))
+            logger.warning("[NARRATOR] %s: model call failed (%s)", agent_id, type(exc).__name__)
             continue
 
         stance_key = _stance_key_for_persona(persona)

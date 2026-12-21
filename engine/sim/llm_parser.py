@@ -2,13 +2,12 @@
 
 from __future__ import annotations
 
-import os
 import json
 import re
 from typing import Any, Literal, TypedDict
 
 from dotenv import load_dotenv
-from openai import OpenAI
+from engine.sim.llm_client import chat_session
 
 load_dotenv()
 
@@ -47,8 +46,7 @@ def _build_extraction_prompt(target_ticker: str) -> str:
         "Return JSON only. No markdown. No explanation."
     )
 
-_MODEL = "llama-3.1-8b-instant"  # llama3-8b-8192 is decommissioned
-_TIMEOUT = 8.0  # seconds — allows for Groq cold starts
+_TIMEOUT = 8.0
 
 # Keyword fallback lists (mirrors runner.py — kept here to avoid circular import)
 _POSITIVE_KW = [
@@ -386,19 +384,16 @@ def _normalize_extraction_payload(payload: dict[str, Any], catalyst: str) -> Cat
 
 
 def _extract_entities_llm(catalyst: str, ticker: str = "") -> CatalystExtraction:
-    client = OpenAI(
-        api_key=os.getenv("GROQ_API_KEY"),
-        base_url=os.getenv("GROQ_BASE_URL", "https://api.groq.com/openai/v1"),
-        timeout=_TIMEOUT,
-    )
+    session = chat_session(timeout=_TIMEOUT)
+    if session is None:
+        raise RuntimeError("No LLM provider is configured")
 
-    response = client.chat.completions.create(
-        model=_MODEL,
+    response = session.complete(
         messages=[
             {"role": "system", "content": _build_extraction_prompt(ticker)},
             {"role": "user", "content": f"Target Ticker: {ticker}\nCatalyst: {catalyst}" if ticker else f"Catalyst: {catalyst}"},
         ],
-        max_tokens=220,
+        json_object=True,
         temperature=0.0,
     )
 

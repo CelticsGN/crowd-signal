@@ -320,7 +320,7 @@ async def run_simulation_streaming(
         )
         narrator_entry = next((entry for entry in crowd_narrative if entry.get("persona") == "narrator"), None)
     except Exception as exc:  # noqa: BLE001
-        logger.error("[NARRATOR] narrator_groq_generation_failed ticker=%s error=%s", ticker, str(exc))
+        logger.error("[NARRATOR] generation failed ticker=%s error_type=%s", ticker, type(exc).__name__)
         crowd_narrative = []
 
     if narrator_entry is not None:
@@ -328,7 +328,7 @@ async def run_simulation_streaming(
     else:
         yield {
             "type": "narrator_error",
-            "message": "Narrator generation failed - Groq unavailable",
+            "message": "AI narration is unavailable for this run",
             "agent_id": "narrator",
             "persona": "narrator",
         }

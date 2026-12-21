@@ -37,6 +37,14 @@ python -m scripts.dev.build_earnings_demo
 python -m unittest discover -s tests
 ```
 
+## Real-data requirements
+
+For the first private 60-minute run, pair a timestamped [NSE financial result](https://www.nseindia.com/companies-listing/corporate-filings-financial-results) or original issuer disclosure with one-minute candles from a feed that permits your research use. Save the original source link and the time it became available. Supply the trading session and matching stock and benchmark candles. The validator needs the exact entry and outcome boundaries, including the next eligible session for an after-hours release.
+
+The [NSE MCP](https://www.nseindia.in/nse-mcp) documents historical end-of-day data and delayed intraday access. It is unsuitable as a source of commercial historical minute bars under its published terms. Broker data can carry separate restrictions. For example, [Upstox's usage policy](https://upstox.com/developer/api-documentation/api-usage-policy/) permits account-holder backtesting for private use and restricts redistribution. Verify entitlement before importing the file and verify publication rights before exposing the data or derived results.
+
+No verified real-market 60-minute accuracy is published. The legacy accuracy endpoints remain available for compatibility and use a separate method.
+
 ## Architecture
 
 ![Two Crowd Signal paths: synthetic earnings replay to a static Next.js page, and interactive simulation through FastAPI to the live results](docs/images/architecture.svg)
@@ -87,7 +95,7 @@ Required for full behavior:
 |---|---|
 | `DATABASE_URL` | Stores simulation memory + report rows + scoring data |
 | `ADMIN_KEY` | Protects `POST /api/v1/daily-report/trigger` |
-| `GROQ_API_KEY` | Enables catalyst extraction + narrator generation |
+| `GROQ_API_KEY` or `OPENROUTER_API_KEY` | Enables catalyst extraction and narration |
 
 Recommended / feature-enabling:
 
@@ -96,7 +104,19 @@ Recommended / feature-enabling:
 | `GNEWS_API_KEY` | News enrichment |
 | `FINNHUB_API_KEY` | News enrichment |
 | `ALPHA_VANTAGE_API_KEY` | News enrichment |
-| `GROQ_BASE_URL` | Optional override (defaults to Groq OpenAI-compatible URL) |
+| `GROQ_BASE_URL` | Optional Groq API URL for both extraction and narration |
+| `GROQ_MODEL` | Optional chat model override (defaults to `openai/gpt-oss-20b` and must support JSON mode for extraction) |
+| `LLM_PROVIDER` | `auto` tries Groq first, then OpenRouter when configured. Use `groq` or `openrouter` to pin a provider. |
+| `OPENROUTER_MODEL` | Optional model override. The default `openrouter/free` routes to available free models. For repeatable comparisons, pin a model that supports JSON mode. |
+| `QSTASH_CURRENT_SIGNING_KEY` and `QSTASH_NEXT_SIGNING_KEY` | Verify incoming QStash webhooks for scoring and daily reports |
+
+Paste inference API keys into backend environment settings or the local backend
+`.env` file. In `auto` mode, an OpenRouter key enables fallback on rate limits,
+provider unavailability or a missing model. Catalyst text and the context needed
+for inference are sent to the selected provider. Free models and quotas can change.
+Without working credentials, the simulator uses keyword extraction and can finish
+without AI narration. Enable INFO logging for `engine.sim.llm_client` to record
+provider, model and token counts for successful requests.
 
 ### Frontend (`web/.env.local`)
 
@@ -146,6 +166,12 @@ curl -X POST http://localhost:8000/api/v1/simulate \
 ```
 
 ## Scheduling and Daily Reports
+
+QStash can send signed POST requests to `/api/v1/admin/score-now` and
+`/api/v1/daily-report/trigger`. Set both signing keys from the QStash
+project that sends the requests. Crowd Signal receives webhooks and uses the
+signing keys locally. The QStash URL and API token are only needed by a client
+that creates schedules or publishes messages.
 
 On backend startup, APScheduler jobs are registered for:
 
