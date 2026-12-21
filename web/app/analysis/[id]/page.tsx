@@ -7,7 +7,6 @@ import { Navbar } from "@/components/navbar"
 import { Footer } from "@/components/footer"
 import { CatalystGraph } from "@/components/catalyst-graph"
 import { CrowdNarrative } from "@/components/crowd-narrative"
-import { AccuracyBadge } from "@/components/accuracy-badge"
 import { VerdictCard } from "@/components/verdict-card"
 import type { SimulateResponse, StoredSimulationRun } from "@/hooks/useSimulation"
 
@@ -43,6 +42,8 @@ export default function AnalysisPage() {
   const [expired, setExpired] = useState(false)
 
   useEffect(() => {
+    setStoredRun(null)
+    setExpired(false)
     if (!runId) {
       setExpired(true)
       return
@@ -79,7 +80,7 @@ export default function AnalysisPage() {
         {expired || !result ? (
           <section className="w-full border border-foreground/20 bg-background/80 p-6">
             <p className="text-[10px] tracking-[0.2em] uppercase text-muted-foreground mb-3">// ANALYSIS</p>
-            <p className="text-sm font-mono uppercase tracking-[0.14em] text-muted-foreground">// SESSION_EXPIRED - run a new simulation</p>
+            <p className="text-sm font-mono uppercase tracking-[0.14em] text-muted-foreground">{expired ? "This simulation is unavailable in this tab. Run it again to view the analysis." : "Loading simulation analysis…"}</p>
             <Link
               href="/simulate"
               className="mt-4 inline-flex border border-foreground/30 px-4 py-2 text-xs font-mono uppercase tracking-[0.16em] hover:bg-foreground/10 transition-colors"
@@ -102,9 +103,7 @@ export default function AnalysisPage() {
               <p className="mt-3 text-xs uppercase tracking-[0.16em] text-muted-foreground">
                 {new Date(storedRun?.createdAt ?? "").toLocaleString()}
               </p>
-              <div className="mt-4 max-w-sm">
-                <AccuracyBadge compact />
-              </div>
+              <p className="mt-3 text-sm text-muted-foreground">Simulated reactions for this scenario. This result is available in the tab where it was run.</p>
             </section>
 
             <section className="w-full border border-foreground/20 bg-background/80 p-5">

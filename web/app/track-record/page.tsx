@@ -67,9 +67,9 @@ export default function TrackRecordPage() {
           className="w-full border border-foreground/20 bg-background/75 backdrop-blur-sm p-6 mb-5"
         >
           <p className="text-[10px] tracking-[0.2em] uppercase text-muted-foreground mb-2">{"// TRACK_RECORD"}</p>
-          <h1 className="font-pixel text-3xl lg:text-5xl tracking-tight">CROWD ACCURACY</h1>
+          <h1 className="font-pixel text-3xl lg:text-5xl tracking-tight">Legacy track record</h1>
           <p className="mt-3 text-sm text-muted-foreground max-w-3xl">
-            Real-time tracking of AI simulation accuracy over a 24-hour horizon.
+            These runs were checked using a quote fetched 24–48 hours after creation. The table uses the original scoring method and is separate from earnings replay results.
           </p>
         </motion.section>
 
@@ -101,7 +101,7 @@ export default function TrackRecordPage() {
           ) : recentRuns.length === 0 ? (
             <div className="py-8 text-center border border-dashed border-foreground/20">
               <p className="text-xs font-mono uppercase tracking-[0.16em] text-muted-foreground">
-                // TRACK_RECORD_BUILDING - first results in ~24h
+                No scored runs are available.
               </p>
             </div>
           ) : (

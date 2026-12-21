@@ -1,22 +1,35 @@
+import Link from "next/link"
 import { Navbar } from "@/components/navbar"
-import { DailyReport } from "@/components/daily-report"
 import { HeroSection } from "@/components/hero-section"
-import { FeatureGrid } from "@/components/feature-grid"
-import { AboutSection } from "@/components/about-section"
-import { PricingSection } from "@/components/pricing-section"
-import { GlitchMarquee } from "@/components/glitch-marquee"
 import { Footer } from "@/components/footer"
+
+const steps = [
+  ["Read the brief", "See what traders are watching and which details could change the story."],
+  ["Explore the crowd", "Compare how retail bulls, bears, large traders, and algorithms might react."],
+  ["Check the outcome", "Compare the scenario with the move over a clearly defined trading window."],
+]
 
 export default function Page() {
   return (
     <div className="min-h-screen dot-grid-bg">
       <Navbar />
       <main>
-        <HeroSection reportSlot={<DailyReport />} />
-        <FeatureGrid />
-        <AboutSection />
-        <PricingSection />
-        <GlitchMarquee />
+        <HeroSection />
+        <section id="how-it-works" className="mx-auto max-w-6xl px-6 pb-16 lg:px-12">
+          <h2 className="font-pixel text-3xl mb-5">How an earnings story works</h2>
+          <div className="grid gap-4 md:grid-cols-3">
+            {steps.map(([title, description]) => (
+              <article key={title} className="border border-foreground/20 bg-background/80 p-5">
+                <h3 className="font-mono font-semibold">{title}</h3>
+                <p className="mt-2 text-sm text-muted-foreground">{description}</p>
+              </article>
+            ))}
+          </div>
+          <p className="mt-6 text-sm text-muted-foreground">
+            Have a different catalyst in mind?{" "}
+            <Link href="/simulate" className="text-foreground underline underline-offset-4">Open the simulator</Link>.
+          </p>
+        </section>
       </main>
       <Footer />
     </div>

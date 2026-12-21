@@ -1,6 +1,6 @@
 "use client"
 
-import { Suspense, useEffect, useRef, useState, type FormEvent } from "react"
+import { Suspense, useEffect, useState, type FormEvent } from "react"
 import { motion } from "framer-motion"
 import { useSearchParams } from "next/navigation"
 import { Navbar } from "@/components/navbar"
@@ -14,10 +14,9 @@ import { useSimulationStream } from "@/hooks/useSimulationStream"
 
 function SimulatePageContent() {
   const searchParams = useSearchParams()
-  const [ticker, setTicker] = useState("NVDA")
-  const [catalyst, setCatalyst] = useState("Earnings beat by 20%")
-  const [horizonMinutes, setHorizonMinutes] = useState(120)
-  const autoRunKeyRef = useRef<string | null>(null)
+  const [ticker, setTicker] = useState("INFY.NS")
+  const [catalyst, setCatalyst] = useState("Hypothetical earnings beat with cautious guidance")
+  const [horizonMinutes, setHorizonMinutes] = useState(60)
 
   const {
     events,
@@ -35,33 +34,13 @@ function SimulatePageContent() {
   useEffect(() => {
     const paramTicker = (searchParams.get("ticker") || "").trim().toUpperCase()
     const paramCatalyst = (searchParams.get("catalyst") || "").trim()
-    const paramHorizon = Number(searchParams.get("horizon_minutes") || searchParams.get("horizon") || "120")
-    const safeHorizon = Number.isFinite(paramHorizon) ? Math.max(60, Math.min(240, Math.round(paramHorizon))) : 120
+    const paramHorizon = Number(searchParams.get("horizon_minutes") || searchParams.get("horizon") || "60")
+    const safeHorizon = Number.isFinite(paramHorizon) ? Math.max(60, Math.min(240, Math.round(paramHorizon))) : 60
 
     if (paramTicker) setTicker(paramTicker)
     if (paramCatalyst) setCatalyst(paramCatalyst)
     setHorizonMinutes(safeHorizon)
   }, [searchParams])
-
-  useEffect(() => {
-    const paramTicker = (searchParams.get("ticker") || "").trim().toUpperCase()
-    const paramCatalyst = (searchParams.get("catalyst") || "").trim()
-    if (!paramTicker || !paramCatalyst) return
-
-    const paramHorizon = Number(searchParams.get("horizon_minutes") || searchParams.get("horizon") || "120")
-    const safeHorizon = Number.isFinite(paramHorizon) ? Math.max(60, Math.min(240, Math.round(paramHorizon))) : 120
-    const runKey = `${paramTicker}|${paramCatalyst}|${safeHorizon}`
-
-    if (autoRunKeyRef.current === runKey) return
-    if (isStreaming) return
-
-    autoRunKeyRef.current = runKey
-    void startSimulation({
-      ticker: paramTicker,
-      catalyst: paramCatalyst,
-      horizon_minutes: safeHorizon,
-    })
-  }, [isStreaming, searchParams, startSimulation])
 
   const onSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault()
@@ -82,10 +61,9 @@ function SimulatePageContent() {
           transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
           className="w-full border border-foreground/20 bg-background/75 backdrop-blur-sm p-6 mb-5"
         >
-          <p className="text-[10px] tracking-[0.2em] uppercase text-muted-foreground mb-2">{"// CROWD_SIGNAL_CONSOLE"}</p>
-          <h1 className="font-pixel text-3xl lg:text-5xl tracking-tight">MARKET CROWD SIMULATOR</h1>
+          <h1 className="font-pixel text-3xl lg:text-5xl tracking-tight">Explore a crowd scenario</h1>
           <p className="mt-3 text-sm text-muted-foreground max-w-3xl">
-            Submit a catalyst and inspect how retail, bears, whales, and algos diverge under the same market shock.
+            Choose a ticker, describe what happened, and select a time window. The simulation shows possible reactions for that scenario.
           </p>
         </motion.section>
 
@@ -111,11 +89,13 @@ function SimulatePageContent() {
             <VerdictCard verdict={finalResult.verdict} />
           ) : null}
 
+          {finalResult ? <SimulationResults data={finalResult} analysisRunId={analysisRunId} /> : null}
+
           {events.length > 0 ? (
             <div className="mt-8 border border-foreground/20 bg-background/80 p-4">
               <details className="group" open={!isComplete}>
                 <summary className="flex cursor-pointer items-center justify-between font-mono text-xs uppercase tracking-[0.16em] text-muted-foreground outline-none">
-                  <span>// CROWD_NARRATIVE_FEED</span>
+                  <span>Live simulation details</span>
                   <span className="group-open:hidden">[+] EXPAND</span>
                   <span className="hidden group-open:inline">[-] COLLAPSE</span>
                 </summary>
@@ -132,9 +112,12 @@ function SimulatePageContent() {
             </div>
           ) : null}
 
-          <LiveChatPanel />
-
-          {finalResult ? <SimulationResults data={finalResult} analysisRunId={analysisRunId} /> : null}
+          {isComplete ? (
+            <details className="border border-foreground/20 bg-background/80 p-4">
+              <summary className="cursor-pointer font-mono text-sm">Community chat</summary>
+              <LiveChatPanel />
+            </details>
+          ) : null}
         </div>
       </main>
       <Footer />
