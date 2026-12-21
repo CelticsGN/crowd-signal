@@ -7,15 +7,18 @@ import { Navbar } from "@/components/navbar"
 import { Footer } from "@/components/footer"
 import { LiveSimulationFeed } from "@/components/live-simulation-feed"
 import { LiveChatPanel } from "@/components/live-chat-panel"
-import { SimulationForm } from "@/components/simulation-form"
+import { isSupportedSimulationTicker, SimulationForm } from "@/components/simulation-form"
 import { SimulationResults } from "@/components/simulation-results"
 import { VerdictCard } from "@/components/verdict-card"
 import { useSimulationStream } from "@/hooks/useSimulationStream"
 
+const DEFAULT_TICKER = "INFY.NS"
+const DEFAULT_CATALYST = "Hypothetical earnings beat with cautious guidance"
+
 function SimulatePageContent() {
   const searchParams = useSearchParams()
-  const [ticker, setTicker] = useState("INFY.NS")
-  const [catalyst, setCatalyst] = useState("Hypothetical earnings beat with cautious guidance")
+  const [ticker, setTicker] = useState(DEFAULT_TICKER)
+  const [catalyst, setCatalyst] = useState(DEFAULT_CATALYST)
   const [horizonMinutes, setHorizonMinutes] = useState(60)
 
   const {
@@ -37,8 +40,8 @@ function SimulatePageContent() {
     const paramHorizon = Number(searchParams.get("horizon_minutes") || searchParams.get("horizon") || "60")
     const safeHorizon = Number.isFinite(paramHorizon) ? Math.max(60, Math.min(240, Math.round(paramHorizon))) : 60
 
-    if (paramTicker) setTicker(paramTicker)
-    if (paramCatalyst) setCatalyst(paramCatalyst)
+    setTicker(isSupportedSimulationTicker(paramTicker) ? paramTicker : DEFAULT_TICKER)
+    setCatalyst(paramCatalyst || DEFAULT_CATALYST)
     setHorizonMinutes(safeHorizon)
   }, [searchParams])
 
