@@ -33,12 +33,9 @@ export function Navbar() {
           {/* Center nav links */}
           <div className="hidden md:flex items-center gap-8">
             {[
-              { label: "How It Works", href: "#" },
-              { label: "Agent Types", href: "#" },
-              { label: "Tech Stack", href: "#" },
-              { label: "Inspiration", href: "#" },
-              { label: "Track Record", href: "/track-record" },
-              { label: "Simulate", href: "/simulate" },
+              { label: "Earnings", href: "/earnings" },
+              { label: "Simulator", href: "/simulate" },
+              { label: "Track record", href: "/track-record" },
             ].map((link, i) => (
               <motion.a
                 key={link.label}
@@ -53,7 +50,7 @@ export function Navbar() {
             ))}
           </div>
 
-          {/* Right side: Login + CTA */}
+          {/* Theme and primary link */}
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
@@ -64,10 +61,10 @@ export function Navbar() {
 
             <motion.div whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.98 }}>
               <Link
-                href="/simulate"
-                className="inline-flex bg-foreground text-background px-4 py-2 text-xs font-mono tracking-widest uppercase"
+                href="/earnings"
+                className="inline-flex md:hidden bg-foreground text-background px-2 py-2 text-xs sm:px-4 font-mono tracking-widest uppercase"
               >
-                Open Simulator
+                Earnings
               </Link>
             </motion.div>
           </motion.div>

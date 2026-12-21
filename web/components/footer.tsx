@@ -19,7 +19,7 @@ export function Footer() {
             CROWD.SIGNAL
           </span>
           <span className="text-[10px] font-mono tracking-widest text-muted-foreground">
-            {"(C) 2026 CROWD SIGNAL PROJECT - MVP - ACTIVELY BUILDING"}
+            {"© 2026 Crowd Signal"}
           </span>
           <span className="text-[10px] font-mono tracking-widest text-muted-foreground">
             {"Built by "}
@@ -33,12 +33,12 @@ export function Footer() {
             </a>
           </span>
         </div>
-        <div className="flex items-center gap-6">
+        <div className="flex flex-wrap items-center gap-6">
           {[
-            { label: "Privacy", href: "#" },
-            { label: "Terms", href: "#" },
-            { label: "Status", href: "#" },
-            { label: "GitHub", href: "https://github.com/NihaallX/crowd-signal" },
+            { label: "Simulator", href: "/simulate" },
+            { label: "Track record", href: "/track-record" },
+            { label: "Support", href: "/support" },
+            { label: "GitHub", href: "https://github.com/CelticsGN/crowd-signal" },
           ].map((link, i) => (
             <motion.a
               key={link.label}

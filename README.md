@@ -1,53 +1,40 @@
 # Crowd Signal
 
-![Crowd Signal Hero](docs/images/readme-hero.svg)
+Crowd Signal helps you explore how different trader groups might react to earnings and other market catalysts. Start with the guided NSE earnings replay or bring your own scenario to the simulator.
 
-![Python](https://img.shields.io/badge/Python-3.11%2B-3776AB?logo=python&logoColor=white)
-![FastAPI](https://img.shields.io/badge/FastAPI-API-009688?logo=fastapi&logoColor=white)
-![Next.js](https://img.shields.io/badge/Next.js-Frontend-000000?logo=next.js&logoColor=white)
-![WebSocket](https://img.shields.io/badge/WebSocket-Live%20Stream-4CC9F0)
-![License](https://img.shields.io/badge/License-All%20Rights%20Reserved-critical)
+![Crowd Signal homepage with the earnings entry point and three-step workflow](docs/images/earnings-home.png)
 
-Crowd Signal is an AI-powered market crowd simulator for intraday catalysts.
+## Explore the earnings replay
 
-Instead of producing a single deterministic call, it models how different trading personas react over time, streams those reactions live, and returns probabilistic outcomes with explainable reasoning.
+Open **Earnings → Open the Infosys replay** to read the pre-release brief, compare simulated trader reactions, and see the measured 60-minute result. The announcement and prices are synthetic. The example runs without credentials or a backend, and its URL can be shared.
 
-## Why This Exists
+![Synthetic Infosys earnings replay showing the brief, trader stances, and 60-minute outcome](docs/images/earnings-replay.png)
 
-Markets move on narrative, positioning, and crowd behavior long before consensus catches up.
+- **Earnings replay** at `/earnings/infosys-example` uses a frozen simulation and a reproducible outcome from timestamped fixture candles.
+- **Simulator** at `/simulate` lets you choose a ticker, catalyst, and time window. A prefilled link waits for you to press **Run Simulation**. The detailed analysis is stored in the browser tab for that run.
+- **Legacy track record** at `/track-record` uses the original scoring method. It is separate from the earnings replay.
 
-Crowd Signal focuses on that behavior layer:
+## Run locally
 
-- Simulate crowd dynamics, not point forecasts.
-- Keep outputs probabilistic and explainable.
-- Show the full chain: catalyst -> bias -> agent evolution -> outcome.
+With Python 3.11+ and the repository's pinned pnpm version, install and start the frontend from `web/`:
 
-## What You Get
+```bash
+pnpm install --frozen-lockfile
+pnpm dev
+```
 
-- Tick-by-tick simulation over a configurable horizon.
-- Persona-level modeling (`retail_bull`, `retail_bear`, `whale`, `algo`).
-- Live WebSocket stream with ordered, turn-by-turn agent conversation.
-- Catalyst intelligence (LLM extraction + graph-based bias adjustments).
-- Market context enrichment (news, yfinance) when available.
-- Memory-aware biasing from recent runs.
-- Accuracy scoring and daily market report generation.
-- US + India (`.NS`) support.
+Open `http://localhost:3000/earnings/infosys-example`. For custom simulations, also start FastAPI from the repository root in a separate terminal:
 
-## Visual Overview
+```bash
+python -m pip install -r requirements.txt
+python -m uvicorn api.main:app --port 8000
+```
 
-![Crowd Signal Flow](docs/images/readme-flow.svg)
+To rebuild the offline example and run the replay tests from the repository root:
 
-## Live Stream Experience
-
-The stream now emits conversation turns in sequence so the feed feels like an actual dialogue, not a bulk dump.
-
-Example live event lines:
-
-```text
-[TICK] Tick 7/24 | mean=0.481
-[AGENT THOUGHT] Turn 7 | Retail Bear 023 (retail_bear): Replying to Retail Bull 047: I am staying defensive on NVDA; catalyst risk still points to downside.
-[TICK] Tick 8/24 | mean=0.502
-[AGENT THOUGHT] Turn 8 | Whale 003 (whale): Replying to Retail Bear 023: I still like the upside in NVDA; catalyst momentum remains bullish.
+```bash
+python -m scripts.dev.build_earnings_demo
+python -m unittest discover -s tests
 ```
 
 ## Repository Layout
@@ -58,7 +45,7 @@ Example live event lines:
 | `engine/sim/` | Core simulation, streaming runner, narrator, catalyst parser |
 | `engine/data/` | Market/news/yfinance connectors + context aggregation |
 | `engine/memory/` | Postgres-backed simulation memory and retrieval |
-| `engine/backtesting/` | Accuracy scoring + scheduler jobs |
+| `engine/backtesting/` | Offline earnings replay, legacy scoring, and scheduler jobs |
 | `engine/scanner/` | Daily catalyst scanning and report population |
 | `web/` | Next.js frontend (simulate page, live feed, analysis UI) |
 | `render.yaml` | Render backend deployment config |
@@ -167,11 +154,11 @@ Expected behavior. The stream closes after `complete` is emitted.
 
 ### `status: generating` on `/api/v1/daily-report`
 
-Report has not been generated yet for the day. Trigger manually or wait for scheduler window.
+The report is unavailable until a scan succeeds. If it remains unavailable, check backend logs and database migrations. A fresh database created from the checked-in schema is missing the legacy report tables.
 
 ### YFinance `Too Many Requests`
 
-Connector retries once, then enters cooldown to reduce repeated rate-limit hammering.
+The market-data connector retries once, then enters a cooldown.
 
 ## License and Usage Rights
 
@@ -185,5 +172,4 @@ See [LICENSE](LICENSE) for full terms.
 
 ## Important Disclaimer
 
-Crowd Signal provides probabilistic analysis for research and decision support only.
-It is not financial advice, not investment solicitation, and not an execution system.
+Crowd Signal provides simulations for research and education. It does not execute trades or give investment advice.

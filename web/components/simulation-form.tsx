@@ -35,7 +35,11 @@ const TICKERS = {
     { symbol: "TATAMOTORS.NS", name: "Tata Motors" },
   ],
 } as const
-const HORIZONS = [60, 120, 240] as const
+const HORIZONS = [60, 120, 240]
+
+export function isSupportedSimulationTicker(ticker: string) {
+  return [...TICKERS.US, ...TICKERS.IN].some((item) => item.symbol === ticker)
+}
 
 export function SimulationForm({
   ticker,
@@ -47,6 +51,10 @@ export function SimulationForm({
   onHorizonChange,
   onSubmit,
 }: Props) {
+  const horizonOptions = HORIZONS.includes(horizonMinutes)
+    ? HORIZONS
+    : [...HORIZONS, horizonMinutes].sort((a, b) => a - b)
+
   return (
     <motion.form
       onSubmit={onSubmit}
@@ -92,7 +100,7 @@ export function SimulationForm({
             onChange={(e) => onHorizonChange(Number(e.target.value))}
             className="border border-foreground/25 bg-background px-3 py-2 text-sm text-foreground outline-none focus:border-foreground"
           >
-            {HORIZONS.map((minutes) => (
+            {horizonOptions.map((minutes) => (
               <option key={minutes} value={minutes}>
                 {minutes} minutes
               </option>
