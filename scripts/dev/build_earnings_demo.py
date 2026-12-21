@@ -37,6 +37,7 @@ def build_demo() -> dict:
         "engine": "crowd-simulation-keywords-v1",
         "seed": fixture["seed"],
         "ticks": simulation["ticks_run"],
+        "mean_stance": round(simulation["mean_stance"], 4),
         "persona_stances": {
             persona: round(stance, 4) for persona, stance in simulation["persona_mean_stance"].items()
         },

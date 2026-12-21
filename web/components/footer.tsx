@@ -19,7 +19,7 @@ export function Footer() {
             CROWD.SIGNAL
           </span>
           <span className="text-[10px] font-mono tracking-widest text-muted-foreground">
-            {"© 2026 Crowd Signal"}
+            NSE earnings research and crowd simulation
           </span>
           <span className="text-[10px] font-mono tracking-widest text-muted-foreground">
             {"Built by "}
@@ -35,6 +35,7 @@ export function Footer() {
         </div>
         <div className="flex flex-wrap items-center gap-6">
           {[
+            { label: "Earnings replay", href: "/earnings" },
             { label: "Simulator", href: "/simulate" },
             { label: "Track record", href: "/track-record" },
             { label: "Support", href: "/support" },
