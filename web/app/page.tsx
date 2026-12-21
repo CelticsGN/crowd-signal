@@ -25,7 +25,16 @@ export default function Page() {
               </article>
             ))}
           </div>
-          <p className="mt-6 text-sm text-muted-foreground">
+          <article className="mt-6 grid gap-4 border border-foreground/20 bg-background/80 p-5 sm:grid-cols-[1fr_auto] sm:items-center">
+            <div>
+              <h3 className="font-mono font-semibold">Try the Infosys replay</h3>
+              <p className="mt-2 text-sm text-muted-foreground">
+                Read a sample earnings brief, see how four trader groups reacted, and compare their lean with a fictional 60-minute price move.
+              </p>
+            </div>
+            <Link href="/earnings/infosys-example" className="text-sm text-foreground underline underline-offset-4">Open the example</Link>
+          </article>
+          <p className="mt-5 text-sm text-muted-foreground">
             Have a different catalyst in mind?{" "}
             <Link href="/simulate" className="text-foreground underline underline-offset-4">Open the simulator</Link>.
           </p>

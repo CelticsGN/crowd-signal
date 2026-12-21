@@ -5,6 +5,12 @@ import { motion } from "framer-motion"
 import Link from "next/link"
 import { ThemeToggle } from "@/components/theme-toggle"
 
+const links = [
+  { label: "Earnings", href: "/earnings" },
+  { label: "Simulator", href: "/simulate" },
+  { label: "Track record", href: "/track-record" },
+]
+
 export function Navbar() {
   return (
     <motion.div
@@ -13,7 +19,7 @@ export function Navbar() {
       transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
       className="w-full px-4 pt-4 lg:px-6 lg:pt-6"
     >
-      <nav className="w-full border border-foreground/20 bg-background/80 backdrop-blur-sm px-6 py-3 lg:px-8">
+      <nav aria-label="Main navigation" className="w-full border border-foreground/20 bg-background/80 backdrop-blur-sm px-4 py-3 lg:px-8">
         <div className="flex items-center justify-between">
           {/* Logo */}
           <motion.div
@@ -32,11 +38,7 @@ export function Navbar() {
 
           {/* Center nav links */}
           <div className="hidden md:flex items-center gap-8">
-            {[
-              { label: "Earnings", href: "/earnings" },
-              { label: "Simulator", href: "/simulate" },
-              { label: "Track record", href: "/track-record" },
-            ].map((link, i) => (
+            {links.map((link, i) => (
               <motion.a
                 key={link.label}
                 href={link.href}
@@ -59,15 +61,15 @@ export function Navbar() {
           >
             <ThemeToggle />
 
-            <motion.div whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.98 }}>
-              <Link
-                href="/earnings"
-                className="inline-flex md:hidden bg-foreground text-background px-2 py-2 text-xs sm:px-4 font-mono tracking-widest uppercase"
-              >
-                Earnings
-              </Link>
-            </motion.div>
+
           </motion.div>
+        </div>
+        <div className="mt-3 flex flex-wrap gap-x-4 gap-y-2 border-t border-foreground/15 pt-3 md:hidden">
+          {links.map((link) => (
+            <Link key={link.href} href={link.href} className="text-xs text-muted-foreground hover:text-foreground">
+              {link.label}
+            </Link>
+          ))}
         </div>
       </nav>
     </motion.div>

@@ -24,6 +24,7 @@
     "engine": "crowd-simulation-keywords-v1",
     "seed": 45,
     "ticks": 12,
+    "mean_stance": 0.7379,
     "persona_stances": {
       "retail_bull": 0.8188,
       "retail_bear": 0.6308,

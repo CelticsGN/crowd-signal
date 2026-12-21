@@ -37,6 +37,14 @@ python -m scripts.dev.build_earnings_demo
 python -m unittest discover -s tests
 ```
 
+## Architecture
+
+![Two Crowd Signal paths: synthetic earnings replay to a static Next.js page, and interactive simulation through FastAPI to the live results](docs/images/architecture.svg)
+
+The offline replay and the interactive simulator share the crowd engine. The offline generator freezes a simulated stance before scoring the fixture’s 60-minute price move and exports JSON for the static page. The interactive simulator uses WebSocket streaming, with a REST fallback, and can use external context when configured. Postgres stores legacy history.
+
+The replay checks one fictional event against two timestamped prices. Batch historical backtesting, holdout evaluation, and baseline comparisons are separate work.
+
 ## Repository Layout
 
 | Path | Purpose |

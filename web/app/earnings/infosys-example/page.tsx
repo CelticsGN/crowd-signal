@@ -23,6 +23,11 @@ const time = new Intl.DateTimeFormat("en-IN", {
   hourCycle: "h23",
 })
 
+const date = new Intl.DateTimeFormat("en-IN", {
+  timeZone: "Asia/Kolkata",
+  dateStyle: "medium",
+})
+
 const money = new Intl.NumberFormat("en-IN", { style: "currency", currency: replay.currency })
 
 const simulationLink = `/simulate?${new URLSearchParams({ ticker: replay.ticker, catalyst: replay.catalyst, horizon: "60" })}`
@@ -30,6 +35,8 @@ const simulationLink = `/simulate?${new URLSearchParams({ ticker: replay.ticker,
 export default function EarningsReplayPage() {
   const outcome = replay.outcome
   const move = Number(outcome.return_pct)
+  const stance = replay.simulation.mean_stance
+  const lean = stance > 0 ? "Bullish" : stance < 0 ? "Bearish" : "Neutral"
   const outcomeLink = "/earnings/infosys-example#outcome"
 
   return (
@@ -40,7 +47,7 @@ export default function EarningsReplayPage() {
           <Link href="/earnings" className="text-sm text-muted-foreground underline underline-offset-4">NSE earnings</Link>
           <h1 className="font-pixel text-4xl sm:text-5xl">{replay.company} earnings replay</h1>
           <p className="text-sm text-muted-foreground">
-            Synthetic example. The announcement and prices are fictional.
+            {replay.ticker} · NSE · Synthetic example. The announcement and prices are fictional.
           </p>
           <a href="#outcome" className="inline-flex text-sm underline underline-offset-4">Jump to the outcome</a>
         </header>
@@ -79,20 +86,32 @@ export default function EarningsReplayPage() {
 
         <section id="outcome" className="space-y-4 border border-foreground/20 bg-background/80 p-5 sm:p-6">
           <h2 className="font-pixel text-2xl">What happened in the replay</h2>
-          {outcome.status === "scored" ? (
-            <>
-              <p className="font-pixel text-3xl">{move > 0 ? "+" : ""}{move.toFixed(2)}% over 60 minutes</p>
-              <dl className="grid gap-3 text-sm sm:grid-cols-2">
-                <div><dt className="text-muted-foreground">Entry at {time.format(new Date(outcome.entry_at))} IST</dt><dd>{money.format(Number(outcome.entry_price))}</dd></div>
-                <div><dt className="text-muted-foreground">Outcome at {time.format(new Date(outcome.outcome_at))} IST</dt><dd>{money.format(Number(outcome.outcome_price))}</dd></div>
-              </dl>
-              <p className="text-sm text-muted-foreground">
-                The return compares the next minute’s opening price with the closing price 60 minutes later. These prices come from the example dataset.
-              </p>
-            </>
-          ) : (
-            <p className="text-sm text-muted-foreground">An outcome could not be calculated for this window.</p>
-          )}
+          <dl className="grid gap-3 text-sm sm:grid-cols-2">
+            <div className="border border-foreground/15 p-3">
+              <dt className="text-muted-foreground">Simulated crowd lean</dt>
+              <dd className="mt-1 font-semibold">{lean} · {stance > 0 ? "+" : ""}{stance.toFixed(2)} stance</dd>
+              <dd className="mt-1 text-muted-foreground">
+                Frozen at {time.format(new Date(replay.forecast_at))} IST on {date.format(new Date(replay.forecast_at))}
+              </dd>
+            </div>
+            <div className="border border-foreground/15 p-3">
+              <dt className="text-muted-foreground">Measured move · Synthetic prices</dt>
+              {outcome.status === "scored" ? (
+                <>
+                  <dd className="mt-1 font-semibold">{move > 0 ? "+" : ""}{move.toFixed(2)}% over 60 minutes</dd>
+                  <dd className="mt-1 text-muted-foreground">
+                    {money.format(Number(outcome.entry_price))} at {time.format(new Date(outcome.entry_at))} IST
+                    {" → "}{money.format(Number(outcome.outcome_price))} at {time.format(new Date(outcome.outcome_at))} IST
+                  </dd>
+                </>
+              ) : (
+                <dd className="mt-1 font-semibold">Unavailable for this window</dd>
+              )}
+            </div>
+          </dl>
+          <p className="text-sm text-muted-foreground">
+            The replay uses the next minute’s open and the close 60 minutes later. One fictional example cannot establish forecast accuracy.
+          </p>
           <p className="text-sm"><a href={outcomeLink} className="underline underline-offset-4">Direct link to this outcome</a></p>
         </section>
       </main>

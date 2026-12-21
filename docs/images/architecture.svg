@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="574" viewBox="0 0 1120 574" role="img" aria-labelledby="title description">
+  <title id="title">Crowd Signal architecture</title>
+  <desc id="description">Two paths share the crowd simulation engine. Offline replay uses a synthetic fixture and exact-window scorer to publish a static Next.js outcome. Interactive simulation streams from FastAPI using optional external context and Postgres for legacy history.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
+      <path d="M0 0L8 4L0 8z" fill="#a7b3c5"/>
+    </marker>
+    <style>
+      .head { font: 700 29px system-ui, sans-serif; fill: #f5f7fa; }
+      .lane { font: 700 20px system-ui, sans-serif; fill: #f5f7fa; }
+      .sub { font: 14px system-ui, sans-serif; fill: #bcc7d7; }
+      .box-title { font: 700 16px system-ui, sans-serif; fill: #f5f7fa; }
+      .box-text { font: 13px system-ui, sans-serif; fill: #c7d2e2; }
+      .frame { fill: #151d2b; stroke: #344155; }
+      .box { fill: #202a3a; stroke: #475770; }
+      .shared { fill: #35281f; stroke: #ff9c58; }
+      .line { stroke: #a7b3c5; stroke-width: 2; marker-end: url(#arrow); }
+    </style>
+  </defs>
+  <rect width="1120" height="574" rx="18" fill="#101521"/>
+  <text x="32" y="48" class="head">Crowd Signal architecture</text>
+  <text x="32" y="74" class="sub">Current paths for the static earnings replay and the interactive simulator</text>
+
+  <rect x="32" y="102" width="1056" height="196" rx="12" class="frame"/>
+  <text x="54" y="135" class="lane">Offline earnings replay</text>
+  <text x="54" y="160" class="sub">The browser can open the published example without an API key or backend connection.</text>
+  <g>
+    <rect x="54" y="180" width="224" height="91" rx="8" class="box"/>
+    <text x="68" y="207" class="box-title">Synthetic fixture</text>
+    <text x="68" y="231" class="box-text">Catalyst, trading session</text>
+    <text x="68" y="249" class="box-text">and one-minute candles</text>
+    <path d="M281 225h31" class="line"/>
+
+    <rect x="319" y="180" width="224" height="91" rx="8" class="shared"/>
+    <text x="333" y="207" class="box-title">Crowd simulation engine</text>
+    <text x="333" y="231" class="box-text">Keyword rules and a fixed seed</text>
+    <text x="333" y="249" class="box-text">produce a frozen stance</text>
+    <path d="M546 225h31" class="line"/>
+
+    <rect x="584" y="180" width="224" height="91" rx="8" class="box"/>
+    <text x="598" y="207" class="box-title">60-minute replay scorer</text>
+    <text x="598" y="231" class="box-text">Reads the exact entry and</text>
+    <text x="598" y="249" class="box-text">outcome candles from the fixture</text>
+    <path d="M811 225h31" class="line"/>
+
+    <rect x="849" y="180" width="216" height="91" rx="8" class="box"/>
+    <text x="863" y="207" class="box-title">Static Next.js page</text>
+    <text x="863" y="231" class="box-text">Published JSON supplies the</text>
+    <text x="863" y="249" class="box-text">brief and shareable outcome</text>
+  </g>
+
+  <rect x="32" y="320" width="1056" height="196" rx="12" class="frame"/>
+  <text x="54" y="353" class="lane">Interactive simulator</text>
+  <text x="54" y="378" class="sub">FastAPI streams events back to the browser. The frontend can fall back to a REST request.</text>
+  <g>
+    <rect x="54" y="399" width="224" height="91" rx="8" class="box"/>
+    <text x="68" y="426" class="box-title">Next.js simulator</text>
+    <text x="68" y="450" class="box-text">User chooses ticker, catalyst</text>
+    <text x="68" y="468" class="box-text">and a time window</text>
+    <path d="M281 444h31" class="line"/>
+
+    <rect x="319" y="399" width="224" height="91" rx="8" class="box"/>
+    <text x="333" y="426" class="box-title">FastAPI + context</text>
+    <text x="333" y="450" class="box-text">Optional market and news data</text>
+    <text x="333" y="468" class="box-text">and prior-run memory</text>
+    <path d="M546 444h31" class="line"/>
+
+    <rect x="584" y="399" width="224" height="91" rx="8" class="shared"/>
+    <text x="598" y="426" class="box-title">Crowd simulation engine</text>
+    <text x="598" y="450" class="box-text">Persona ticks and optional</text>
+    <text x="598" y="468" class="box-text">LLM extraction and narration</text>
+    <path d="M811 444h31" class="line"/>
+
+    <rect x="849" y="399" width="216" height="91" rx="8" class="box"/>
+    <text x="863" y="426" class="box-title">Results and history</text>
+    <text x="863" y="450" class="box-text">Analysis stays in the tab</text>
+    <text x="863" y="468" class="box-text">Postgres holds legacy runs</text>
+  </g>
+  <text x="32" y="549" class="sub">The legacy track record and the 60-minute replay use separate scoring methods.</text>
+</svg>
