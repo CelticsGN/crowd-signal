@@ -43,7 +43,26 @@ python -m unittest discover -s tests
 
 The offline replay and the interactive simulator share the crowd engine. The offline generator freezes a simulated stance before scoring the fixture’s 60-minute price move and exports JSON for the static page. The interactive simulator uses WebSocket streaming, with a REST fallback, and can use external context when configured. Postgres stores legacy history.
 
-The replay checks one fictional event against two timestamped prices. Batch historical backtesting, holdout evaluation, and baseline comparisons are separate work.
+The original replay checks one fictional event against two timestamped prices. The five-stock batch uses the same scorer to evaluate frozen directions on a larger synthetic dataset.
+
+## NSE batch backtest
+
+Open `/earnings/backtest` for the offline demo. It compares the crowd simulation with a keyword-based catalyst model and an always-flat baseline on the same scored cases. The later dates have a separate holdout count. The example uses fictional events, prices, and a synthetic market benchmark.
+
+```bash
+python -m scripts.dev.run_nse_backtest
+python -m scripts.dev.run_nse_backtest --publish-demo
+python -m unittest discover -s tests
+```
+
+For private research, supply an explicitly authorized, normalized local JSON snapshot using the shape of [the synthetic fixture](data/fixtures/nse-earnings-batch.json). Use a unique dataset version, `kind: authorized-local`, a source and use-rights reference, exchange sessions, and one-minute candle **start** timestamps with offsets. Each event needs a stable ID, source, catalyst, and separate availability and forecast times. The benchmark must have its own candles for the same sessions. Keep authorized datasets and outputs outside the checkout.
+
+```bash
+python -m scripts.dev.run_nse_backtest --dataset /path/to/dataset.json --freeze > /path/to/forecasts.json
+python -m scripts.dev.run_nse_backtest --dataset /path/to/dataset.json --score-frozen /path/to/forecasts.json --holdout-start YYYY-MM-DD
+```
+
+The evaluator uses a next-minute open and an exact 60-minute close. A missing boundary candle leaves the event unscored. A missing benchmark leaves only the relative return unavailable. The tool does not fetch data or establish whether a dataset is licensed. The public-demo command only accepts the bundled synthetic fixture.
 
 ## Repository Layout
 

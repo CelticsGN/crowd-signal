@@ -12,9 +12,14 @@ export default function EarningsPage() {
           The initial watchlist is Reliance Industries, TCS, Infosys, HDFC Bank, and ICICI Bank.
           Start with the Infosys replay to see a brief, simulated reactions, and a measured outcome.
         </p>
-        <Link href="/earnings/infosys-example" className="inline-flex bg-foreground px-4 py-2 font-mono text-sm text-background">
-          Open the Infosys replay
-        </Link>
+        <div className="flex flex-wrap items-center gap-4">
+          <Link href="/earnings/infosys-example" className="inline-flex bg-foreground px-4 py-2 font-mono text-sm text-background">
+            Open the Infosys replay
+          </Link>
+          <Link href="/earnings/backtest" className="text-sm underline underline-offset-4">
+            Open the five-stock backtest demo
+          </Link>
+        </div>
       </main>
       <Footer />
     </div>

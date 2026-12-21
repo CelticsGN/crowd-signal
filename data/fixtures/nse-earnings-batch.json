@@ -1,0 +1,462 @@
+{
+  "dataset": {
+    "dataset_id": "synthetic-nse-earnings-v1",
+    "kind": "synthetic",
+    "source": "Crowd Signal fictional earnings scenarios and minute boundary prices",
+    "use_reference": "Original synthetic fixture for the public demo. No exchange prices or issuer disclosures.",
+    "benchmark": "SYNTHETIC-MARKET"
+  },
+  "sessions": [
+    {
+      "opens_at": "2025-04-07T09:15:00+05:30",
+      "closes_at": "2025-04-07T15:30:00+05:30"
+    },
+    {
+      "opens_at": "2025-04-08T09:15:00+05:30",
+      "closes_at": "2025-04-08T15:30:00+05:30"
+    },
+    {
+      "opens_at": "2025-04-09T09:15:00+05:30",
+      "closes_at": "2025-04-09T15:30:00+05:30"
+    },
+    {
+      "opens_at": "2025-04-10T09:15:00+05:30",
+      "closes_at": "2025-04-10T15:30:00+05:30"
+    }
+  ],
+  "events": [
+    {
+      "event_id": "example-2025-04-07-reliance.ns",
+      "ticker": "RELIANCE.NS",
+      "event_type": "earnings",
+      "catalyst": "Earnings beat by 8% and full-year guidance raised.",
+      "available_at": "2025-04-07T09:28:00+05:30",
+      "forecast_at": "2025-04-07T09:30:15+05:30",
+      "source": "Fictional release written for the demo"
+    },
+    {
+      "event_id": "example-2025-04-07-tcs.ns",
+      "ticker": "TCS.NS",
+      "event_type": "earnings",
+      "catalyst": "Earnings miss by 9% and management lowered guidance.",
+      "available_at": "2025-04-07T09:28:00+05:30",
+      "forecast_at": "2025-04-07T09:30:15+05:30",
+      "source": "Fictional release written for the demo"
+    },
+    {
+      "event_id": "example-2025-04-07-infy.ns",
+      "ticker": "INFY.NS",
+      "event_type": "earnings",
+      "catalyst": "Quarterly results matched expectations and guidance unchanged.",
+      "available_at": "2025-04-07T09:28:00+05:30",
+      "forecast_at": "2025-04-07T09:30:15+05:30",
+      "source": "Fictional release written for the demo"
+    },
+    {
+      "event_id": "example-2025-04-07-hdfcbank.ns",
+      "ticker": "HDFCBANK.NS",
+      "event_type": "earnings",
+      "catalyst": "Earnings beat by 5%, but management lowered the outlook.",
+      "available_at": "2025-04-07T09:28:00+05:30",
+      "forecast_at": "2025-04-07T09:30:15+05:30",
+      "source": "Fictional release written for the demo"
+    },
+    {
+      "event_id": "example-2025-04-07-icicibank.ns",
+      "ticker": "ICICIBANK.NS",
+      "event_type": "earnings",
+      "catalyst": "Quarterly earnings miss by 6% with weaker loan growth.",
+      "available_at": "2025-04-07T09:28:00+05:30",
+      "forecast_at": "2025-04-07T09:30:15+05:30",
+      "source": "Fictional release written for the demo"
+    },
+    {
+      "event_id": "example-2025-04-08-reliance.ns",
+      "ticker": "RELIANCE.NS",
+      "event_type": "earnings",
+      "catalyst": "Earnings miss by 9% and management lowered guidance.",
+      "available_at": "2025-04-08T09:28:00+05:30",
+      "forecast_at": "2025-04-08T09:30:15+05:30",
+      "source": "Fictional release written for the demo"
+    },
+    {
+      "event_id": "example-2025-04-08-tcs.ns",
+      "ticker": "TCS.NS",
+      "event_type": "earnings",
+      "catalyst": "Quarterly results matched expectations and guidance unchanged.",
+      "available_at": "2025-04-08T09:28:00+05:30",
+      "forecast_at": "2025-04-08T09:30:15+05:30",
+      "source": "Fictional release written for the demo"
+    },
+    {
+      "event_id": "example-2025-04-08-infy.ns",
+      "ticker": "INFY.NS",
+      "event_type": "earnings",
+      "catalyst": "Earnings beat by 5%, but management lowered the outlook.",
+      "available_at": "2025-04-08T09:28:00+05:30",
+      "forecast_at": "2025-04-08T09:30:15+05:30",
+      "source": "Fictional release written for the demo"
+    },
+    {
+      "event_id": "example-2025-04-08-hdfcbank.ns",
+      "ticker": "HDFCBANK.NS",
+      "event_type": "earnings",
+      "catalyst": "Quarterly earnings miss by 6% with weaker loan growth.",
+      "available_at": "2025-04-08T09:28:00+05:30",
+      "forecast_at": "2025-04-08T09:30:15+05:30",
+      "source": "Fictional release written for the demo"
+    },
+    {
+      "event_id": "example-2025-04-08-icicibank.ns",
+      "ticker": "ICICIBANK.NS",
+      "event_type": "earnings",
+      "catalyst": "Earnings beat by 8% and full-year guidance raised.",
+      "available_at": "2025-04-08T09:28:00+05:30",
+      "forecast_at": "2025-04-08T09:30:15+05:30",
+      "source": "Fictional release written for the demo"
+    },
+    {
+      "event_id": "example-2025-04-09-reliance.ns",
+      "ticker": "RELIANCE.NS",
+      "event_type": "earnings",
+      "catalyst": "Quarterly results matched expectations and guidance unchanged.",
+      "available_at": "2025-04-09T09:28:00+05:30",
+      "forecast_at": "2025-04-09T09:30:15+05:30",
+      "source": "Fictional release written for the demo"
+    },
+    {
+      "event_id": "example-2025-04-09-tcs.ns",
+      "ticker": "TCS.NS",
+      "event_type": "earnings",
+      "catalyst": "Earnings beat by 5%, but management lowered the outlook.",
+      "available_at": "2025-04-09T09:28:00+05:30",
+      "forecast_at": "2025-04-09T09:30:15+05:30",
+      "source": "Fictional release written for the demo"
+    },
+    {
+      "event_id": "example-2025-04-09-infy.ns",
+      "ticker": "INFY.NS",
+      "event_type": "earnings",
+      "catalyst": "Quarterly earnings miss by 6% with weaker loan growth.",
+      "available_at": "2025-04-09T09:28:00+05:30",
+      "forecast_at": "2025-04-09T09:30:15+05:30",
+      "source": "Fictional release written for the demo"
+    },
+    {
+      "event_id": "example-2025-04-09-hdfcbank.ns",
+      "ticker": "HDFCBANK.NS",
+      "event_type": "earnings",
+      "catalyst": "Earnings beat by 8% and full-year guidance raised.",
+      "available_at": "2025-04-09T09:28:00+05:30",
+      "forecast_at": "2025-04-09T09:30:15+05:30",
+      "source": "Fictional release written for the demo"
+    },
+    {
+      "event_id": "example-2025-04-09-icicibank.ns",
+      "ticker": "ICICIBANK.NS",
+      "event_type": "earnings",
+      "catalyst": "Earnings miss by 9% and management lowered guidance.",
+      "available_at": "2025-04-09T09:28:00+05:30",
+      "forecast_at": "2025-04-09T14:49:15+05:30",
+      "source": "Fictional release written for the demo"
+    },
+    {
+      "event_id": "example-screened-future-tcs",
+      "ticker": "TCS.NS",
+      "event_type": "earnings",
+      "catalyst": "Earnings beat and guidance raised.",
+      "available_at": "2025-04-09T09:35:00+05:30",
+      "forecast_at": "2025-04-09T09:30:15+05:30",
+      "source": "Fictional release written for the demo"
+    },
+    {
+      "event_id": "example-2025-04-10-reliance.ns",
+      "ticker": "RELIANCE.NS",
+      "event_type": "earnings",
+      "catalyst": "Earnings in line with estimates.",
+      "available_at": "2025-04-10T09:28:00+05:30",
+      "forecast_at": "2025-04-10T09:30:15+05:30",
+      "source": "Fictional release written for the demo"
+    },
+    {
+      "event_id": "example-2025-04-10-tcs.ns",
+      "ticker": "TCS.NS",
+      "event_type": "earnings",
+      "catalyst": "Quarterly earnings miss by 7%.",
+      "available_at": "2025-04-10T09:28:00+05:30",
+      "forecast_at": "2025-04-10T09:30:15+05:30",
+      "source": "Fictional release written for the demo"
+    },
+    {
+      "event_id": "example-2025-04-10-infy.ns",
+      "ticker": "INFY.NS",
+      "event_type": "earnings",
+      "catalyst": "Earnings beat by 6%.",
+      "available_at": "2025-04-10T09:28:00+05:30",
+      "forecast_at": "2025-04-10T09:30:15+05:30",
+      "source": "Fictional release written for the demo"
+    },
+    {
+      "event_id": "example-2025-04-10-hdfcbank.ns",
+      "ticker": "HDFCBANK.NS",
+      "event_type": "earnings",
+      "catalyst": "Profits fell after provisions increased.",
+      "available_at": "2025-04-10T09:28:00+05:30",
+      "forecast_at": "2025-04-10T09:30:15+05:30",
+      "source": "Fictional release written for the demo"
+    },
+    {
+      "event_id": "example-2025-04-10-icicibank.ns",
+      "ticker": "ICICIBANK.NS",
+      "event_type": "earnings",
+      "catalyst": "Management maintains the outlook.",
+      "available_at": "2025-04-10T09:28:00+05:30",
+      "forecast_at": "2025-04-10T09:30:15+05:30",
+      "source": "Fictional release written for the demo"
+    }
+  ],
+  "candles": {
+    "RELIANCE.NS": [
+      {
+        "starts_at": "2025-04-07T09:31:00+05:30",
+        "open": "1250",
+        "close": "1250"
+      },
+      {
+        "starts_at": "2025-04-07T10:30:00+05:30",
+        "open": "1264.00",
+        "close": "1264.00"
+      },
+      {
+        "starts_at": "2025-04-08T09:31:00+05:30",
+        "open": "1255",
+        "close": "1255"
+      },
+      {
+        "starts_at": "2025-04-08T10:30:00+05:30",
+        "open": "1251.49",
+        "close": "1251.49"
+      },
+      {
+        "starts_at": "2025-04-09T09:31:00+05:30",
+        "open": "1260",
+        "close": "1260"
+      },
+      {
+        "starts_at": "2025-04-09T10:30:00+05:30",
+        "open": "1267.31",
+        "close": "1267.31"
+      },
+      {
+        "starts_at": "2025-04-10T09:31:00+05:30",
+        "open": "1200",
+        "close": "1200"
+      },
+      {
+        "starts_at": "2025-04-10T10:30:00+05:30",
+        "open": "1202.16",
+        "close": "1202.16"
+      }
+    ],
+    "TCS.NS": [
+      {
+        "starts_at": "2025-04-07T09:31:00+05:30",
+        "open": "3400",
+        "close": "3400"
+      },
+      {
+        "starts_at": "2025-04-07T10:30:00+05:30",
+        "open": "3377.22",
+        "close": "3377.22"
+      },
+      {
+        "starts_at": "2025-04-08T09:31:00+05:30",
+        "open": "3405",
+        "close": "3405"
+      },
+      {
+        "starts_at": "2025-04-08T10:30:00+05:30",
+        "open": "3418.96",
+        "close": "3418.96"
+      },
+      {
+        "starts_at": "2025-04-09T09:31:00+05:30",
+        "open": "3410",
+        "close": "3410"
+      },
+      {
+        "starts_at": "2025-04-09T10:30:00+05:30",
+        "open": "3396.70",
+        "close": "3396.70"
+      },
+      {
+        "starts_at": "2025-04-10T09:31:00+05:30",
+        "open": "1400",
+        "close": "1400"
+      },
+      {
+        "starts_at": "2025-04-10T10:30:00+05:30",
+        "open": "1397.90",
+        "close": "1397.90"
+      }
+    ],
+    "INFY.NS": [
+      {
+        "starts_at": "2025-04-07T09:31:00+05:30",
+        "open": "1750",
+        "close": "1750"
+      },
+      {
+        "starts_at": "2025-04-07T10:30:00+05:30",
+        "open": "1750.35",
+        "close": "1750.35"
+      },
+      {
+        "starts_at": "2025-04-08T09:31:00+05:30",
+        "open": "1755",
+        "close": "1755"
+      },
+      {
+        "starts_at": "2025-04-09T09:31:00+05:30",
+        "open": "1760",
+        "close": "1760"
+      },
+      {
+        "starts_at": "2025-04-09T10:30:00+05:30",
+        "open": "1762.82",
+        "close": "1762.82"
+      },
+      {
+        "starts_at": "2025-04-10T09:31:00+05:30",
+        "open": "1600",
+        "close": "1600"
+      },
+      {
+        "starts_at": "2025-04-10T10:30:00+05:30",
+        "open": "1606.72",
+        "close": "1606.72"
+      }
+    ],
+    "HDFCBANK.NS": [
+      {
+        "starts_at": "2025-04-07T09:31:00+05:30",
+        "open": "1800",
+        "close": "1800"
+      },
+      {
+        "starts_at": "2025-04-07T10:30:00+05:30",
+        "open": "1804.86",
+        "close": "1804.86"
+      },
+      {
+        "starts_at": "2025-04-08T09:31:00+05:30",
+        "open": "1805",
+        "close": "1805"
+      },
+      {
+        "starts_at": "2025-04-08T10:30:00+05:30",
+        "open": "1819.62",
+        "close": "1819.62"
+      },
+      {
+        "starts_at": "2025-04-09T09:31:00+05:30",
+        "open": "1810",
+        "close": "1810"
+      },
+      {
+        "starts_at": "2025-04-09T10:30:00+05:30",
+        "open": "1810.18",
+        "close": "1810.18"
+      },
+      {
+        "starts_at": "2025-04-10T09:31:00+05:30",
+        "open": "1800",
+        "close": "1800"
+      },
+      {
+        "starts_at": "2025-04-10T10:30:00+05:30",
+        "open": "1788.30",
+        "close": "1788.30"
+      }
+    ],
+    "ICICIBANK.NS": [
+      {
+        "starts_at": "2025-04-07T09:31:00+05:30",
+        "open": "1300",
+        "close": "1300"
+      },
+      {
+        "starts_at": "2025-04-07T10:30:00+05:30",
+        "open": "1295.19",
+        "close": "1295.19"
+      },
+      {
+        "starts_at": "2025-04-08T09:31:00+05:30",
+        "open": "1305",
+        "close": "1305"
+      },
+      {
+        "starts_at": "2025-04-08T10:30:00+05:30",
+        "open": "1303.43",
+        "close": "1303.43"
+      },
+      {
+        "starts_at": "2025-04-09T09:31:00+05:30",
+        "open": "1310",
+        "close": "1310"
+      },
+      {
+        "starts_at": "2025-04-09T10:30:00+05:30",
+        "open": "1310.66",
+        "close": "1310.66"
+      },
+      {
+        "starts_at": "2025-04-10T09:31:00+05:30",
+        "open": "2000",
+        "close": "2000"
+      },
+      {
+        "starts_at": "2025-04-10T10:30:00+05:30",
+        "open": "2000.80",
+        "close": "2000.80"
+      }
+    ],
+    "SYNTHETIC-MARKET": [
+      {
+        "starts_at": "2025-04-07T09:31:00+05:30",
+        "open": "22500",
+        "close": "22500"
+      },
+      {
+        "starts_at": "2025-04-07T10:30:00+05:30",
+        "open": "22572.00",
+        "close": "22572.00"
+      },
+      {
+        "starts_at": "2025-04-08T09:31:00+05:30",
+        "open": "22500",
+        "close": "22500"
+      },
+      {
+        "starts_at": "2025-04-08T10:30:00+05:30",
+        "open": "22459.50",
+        "close": "22459.50"
+      },
+      {
+        "starts_at": "2025-04-09T09:31:00+05:30",
+        "open": "22500",
+        "close": "22500"
+      },
+      {
+        "starts_at": "2025-04-10T09:31:00+05:30",
+        "open": "22800",
+        "close": "22800"
+      },
+      {
+        "starts_at": "2025-04-10T10:30:00+05:30",
+        "open": "22788.60",
+        "close": "22788.60"
+      }
+    ]
+  }
+}

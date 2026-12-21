@@ -72,7 +72,10 @@ def parse_catalyst_bias(catalyst: str) -> float:
     return _clamp_stance(raw_bias * strength_multiplier)
 
 
-def spawn_agents(n: int = 100, catalyst_bias: float = 0.0) -> list[AgentState]:
+def spawn_agents(
+    n: int = 100, catalyst_bias: float = 0.0, *, rng: random.Random | None = None,
+) -> list[AgentState]:
+    source = rng if rng is not None else random
     personas = [
         PersonaType.retail_bull,
         PersonaType.retail_bear,
@@ -84,29 +87,29 @@ def spawn_agents(n: int = 100, catalyst_bias: float = 0.0) -> list[AgentState]:
 
     agents: list[AgentState] = []
     for _ in range(n):
-        persona = random.choices(personas, weights=persona_probs, k=1)[0]
+        persona = source.choices(personas, weights=persona_probs, k=1)[0]
 
         if persona is PersonaType.retail_bull:
             # Bulls are positively tilted, but still partially follow catalyst direction.
-            seeded_stance = (0.85 * catalyst_bias + 0.15) + random.uniform(-0.18, 0.18)
-            react_speed = random.uniform(0.10, 0.26)
+            seeded_stance = (0.85 * catalyst_bias + 0.15) + source.uniform(-0.18, 0.18)
+            react_speed = source.uniform(0.10, 0.26)
         elif persona is PersonaType.retail_bear:
             # Bears are negatively tilted at neutral bias, but can still drift with strong catalysts.
-            seeded_stance = (0.65 * catalyst_bias - 0.15) + random.uniform(-0.18, 0.18)
-            react_speed = random.uniform(0.03, 0.12)
+            seeded_stance = (0.65 * catalyst_bias - 0.15) + source.uniform(-0.18, 0.18)
+            react_speed = source.uniform(0.03, 0.12)
         elif persona is PersonaType.whale:
-            seeded_stance = (0.80 * catalyst_bias) + random.uniform(-0.12, 0.12)
-            react_speed = random.uniform(0.02, 0.10)
+            seeded_stance = (0.80 * catalyst_bias) + source.uniform(-0.12, 0.12)
+            react_speed = source.uniform(0.02, 0.10)
         else:
-            seeded_stance = (0.90 * catalyst_bias) + random.uniform(-0.14, 0.14)
-            react_speed = random.uniform(0.10, 0.25)
+            seeded_stance = (0.90 * catalyst_bias) + source.uniform(-0.14, 0.14)
+            react_speed = source.uniform(0.10, 0.25)
 
         agents.append(
             {
                 "stance": _clamp_stance(seeded_stance),
                 "persona": persona,
                 "react_speed": react_speed,
-                "confidence": random.uniform(0.4, 0.95),
+                "confidence": source.uniform(0.4, 0.95),
             }
         )
     return agents
