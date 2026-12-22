@@ -142,4 +142,5 @@ async def simulate(request: SimulateRequest) -> SimulationResult:
         # Market context fields (None when context fetch failed)
         current_price=market_context.current_price if market_context else None,
         volume_vs_avg=market_context.volume_vs_avg if market_context else None,
+        options_put_call_ratio=market_context.options_put_call_ratio if market_context else None,
     )

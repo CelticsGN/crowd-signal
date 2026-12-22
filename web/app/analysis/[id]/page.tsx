@@ -104,6 +104,9 @@ export default function AnalysisPage() {
                 {new Date(storedRun?.createdAt ?? "").toLocaleString()}
               </p>
               <p className="mt-3 text-sm text-muted-foreground">Simulated reactions for this scenario. This result is available in the tab where it was run.</p>
+              {result.options_put_call_ratio === null && (
+                <p className="mt-2 text-sm text-muted-foreground">Options signal unavailable for this run.</p>
+              )}
             </section>
 
             <section className="w-full border border-foreground/20 bg-background/80 p-5">

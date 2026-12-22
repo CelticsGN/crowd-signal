@@ -68,8 +68,8 @@ class YFinanceConnector(BaseConnector):
     """Fetches price history (OHLCV) and the options chain for a ticker.
 
     Uses the ``yfinance`` library which pulls data from Yahoo Finance
-    without requiring an API key. By default it fetches the last two
-    hours of 1-minute bars plus the nearest-expiry options chain.
+    without requiring an API key. By default it fetches one day of
+    1-minute bars and includes the nearest-expiry options chain when available.
     """
 
     def __init__(self, period: str = "1d", interval: str = "1m") -> None:
@@ -144,27 +144,7 @@ class YFinanceConnector(BaseConnector):
                 last_volume = int(hist.iloc[-1]["Volume"])
                 logger.info("[YFINANCE] %s: price=%s, volume=%s", ticker, last_close, last_volume)
 
-                # --- Options chain (nearest expiry) ----------------------------
-                expiry = tkr.options[0] if tkr.options else None
-                if expiry is None:
-                    raise ValueError(f"No options expiry data returned for {ticker}")
-
-                chain = tkr.option_chain(expiry)
-                for opt_type, df in (("option_call", chain.calls), ("option_put", chain.puts)):
-                    for _, row in df.iterrows():
-                        results.append(
-                            {
-                                "type": opt_type,
-                                "ticker": ticker,
-                                "expiry": expiry,
-                                "strike": float(row.get("strike", 0)),
-                                "implied_volatility": float(row.get("impliedVolatility", 0)),
-                                "open_interest": int(row.get("openInterest", 0)),
-                                "volume": int(row.get("volume", 0) or 0),
-                            }
-                        )
-
-                return results
+                break
             except Exception as exc:  # noqa: BLE001
                 if _is_rate_limit_error(exc):
                     if attempt == 0:
@@ -191,4 +171,34 @@ class YFinanceConnector(BaseConnector):
                 logger.error("[YFINANCE] %s: FAILED - %s", ticker, str(exc))
                 raise
 
-        raise RuntimeError(f"Unexpected yfinance retry flow for {ticker}")
+        return results + self._fetch_options(tkr, ticker)
+
+    @staticmethod
+    def _fetch_options(tkr: yf.Ticker, ticker: str) -> list[dict]:
+        """Return the optional chain, keeping stock bars usable when it fails."""
+        try:
+            expiries = tkr.options
+            if not expiries:
+                logger.info("[YFINANCE] %s: no options expiry available", ticker)
+                return []
+
+            expiry = expiries[0]
+            chain = tkr.option_chain(expiry)
+            records = []
+            for option_type, rows in (("option_call", chain.calls), ("option_put", chain.puts)):
+                for _, row in rows.iterrows():
+                    records.append(
+                        {
+                            "type": option_type,
+                            "ticker": ticker,
+                            "expiry": expiry,
+                            "strike": float(row.get("strike", 0)),
+                            "implied_volatility": float(row.get("impliedVolatility", 0)),
+                            "open_interest": float(row.get("openInterest", 0)),
+                            "volume": float(row.get("volume", 0) or 0),
+                        }
+                    )
+            return records
+        except Exception as exc:  # noqa: BLE001
+            logger.warning("[YFINANCE] %s: options unavailable - %s", ticker, exc)
+            return []

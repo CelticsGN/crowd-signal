@@ -33,6 +33,10 @@ export function SimulationResults({ data, analysisRunId }: Props) {
         <Metric label="Probability Down" value={toPercent(data.probability_down)} />
       </div>
 
+      {data.options_put_call_ratio === null && (
+        <p className="mb-4 text-sm text-muted-foreground">Options signal unavailable for this run.</p>
+      )}
+
       <SimulationPersonaChart personas={data.personas} />
 
       <div className="mt-5 overflow-x-auto border border-foreground/20">
