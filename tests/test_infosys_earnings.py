@@ -120,8 +120,17 @@ class InfosysEarningsTests(unittest.TestCase):
         with patch("engine.earnings.cache.build_brief", return_value=brief):
             cache.refresh()
         self.assertEqual(cache.read()["refresh_status"], "verified")
-        with patch("engine.earnings.cache.build_brief", side_effect=HTTPError("https://example.com", 403, "", {}, None)):
-            with self.assertLogs("engine.earnings.cache", level="WARNING"):
+        url = f"{ISSUER}{RESULTS_PATH}.html?example=discard-me"
+        with patch("engine.earnings.cache.build_brief", side_effect=HTTPError(url, 403, "", {}, None)):
+            with self.assertLogs("engine.earnings.cache", level="WARNING") as logs:
                 cache.refresh()
         self.assertEqual(cache.read()["refresh_status"], "verification_unavailable")
         self.assertEqual(cache.read()["brief"], brief)
+        self.assertEqual(cache.read()["refresh_issue"], {
+            "kind": "upstream_http", "source": "issuer_archive", "status": 403,
+        })
+        self.assertIn("source=issuer_archive status=403", logs.output[0])
+        self.assertNotIn("discard-me", str(cache.read()) + str(logs.output))
+        with patch("engine.earnings.cache.build_brief", return_value=brief):
+            cache.refresh()
+        self.assertNotIn("refresh_issue", cache.read())
