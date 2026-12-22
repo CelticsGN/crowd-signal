@@ -3,6 +3,10 @@ import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
+from unittest.mock import patch
+from urllib.error import HTTPError
+
+from engine.earnings.cache import EarningsCache
 
 from engine.earnings.infosys import (
     ISSUER, RESULTS_PATH, SEC, SEC_SUBMISSIONS, VerificationError,
@@ -108,3 +112,16 @@ class InfosysEarningsTests(unittest.TestCase):
     def test_guidance_requires_ordered_range(self):
         with self.assertRaisesRegex(VerificationError, "Invalid guidance"):
             extract_facts(Q2.replace("1%-2%", "3%-2%"))
+
+
+    def test_backend_cache_preserves_verified_data_on_upstream_denial(self):
+        brief = build_brief(FixtureSource())
+        cache = EarningsCache(brief)
+        with patch("engine.earnings.cache.build_brief", return_value=brief):
+            cache.refresh()
+        self.assertEqual(cache.read()["refresh_status"], "verified")
+        with patch("engine.earnings.cache.build_brief", side_effect=HTTPError("https://example.com", 403, "", {}, None)):
+            with self.assertLogs("engine.earnings.cache", level="WARNING"):
+                cache.refresh()
+        self.assertEqual(cache.read()["refresh_status"], "verification_unavailable")
+        self.assertEqual(cache.read()["brief"], brief)

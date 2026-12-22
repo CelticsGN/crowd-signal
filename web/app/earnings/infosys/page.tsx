@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 
 export const revalidate = 1800
 
-const snapshotUrl = "https://raw.githubusercontent.com/CelticsGN/crowd-signal/main/web/data/infosys-earnings-brief.json"
+const backend = process.env.BACKEND_URL || "http://127.0.0.1:8000"
 const isoDate = z.string().regex(/^\d{4}-\d{2}-\d{2}$/)
 const percent = z.string().regex(/^-?\d+(?:\.\d+)?$/)
 const quarterSchema = z.object({
@@ -39,17 +39,21 @@ const briefSchema = z.object({
 
 async function latestBrief() {
   try {
-    const response = await fetch(snapshotUrl, { next: { revalidate: 1800 }, signal: AbortSignal.timeout(4500) })
+    const response = await fetch(`${backend.replace(/\/$/, "")}/api/v1/earnings/infosys`, {
+      next: { revalidate: 1800 },
+      signal: AbortSignal.timeout(6500),
+    })
     if (response.ok) {
-      const result = briefSchema.safeParse(await response.json())
+      const payload = await response.json()
+      const result = briefSchema.safeParse(payload.brief)
       if (result.success && result.data.current.period_end >= bundledBrief.current.period_end) {
-        return result.data
+        return { brief: result.data, status: payload.refresh_status }
       }
     }
   } catch {
-    // Keep the bundled verified snapshot available during source outages.
+    // The bundled verified snapshot keeps the page available during backend outages.
   }
-  return bundledBrief
+  return { brief: bundledBrief, status: "bundled" }
 }
 
 const date = new Intl.DateTimeFormat("en-IN", { dateStyle: "medium", timeZone: "UTC" })
@@ -62,7 +66,7 @@ function changeWord(delta: number) {
 }
 
 export default async function InfosysEarningsPage() {
-  const { current, previous } = await latestBrief()
+  const { brief: { current, previous }, status } = await latestBrief()
   const revenueDelta = current.revenue_usd_mn - previous.revenue_usd_mn
   const marginDelta = Number(current.operating_margin_pct) - Number(previous.operating_margin_pct)
   const guidanceCurrent = rangeLabel(current.revenue_guidance_low_pct, current.revenue_guidance_high_pct)
@@ -131,6 +135,11 @@ export default async function InfosysEarningsPage() {
             The figures above match in Infosys’s release and its SEC filing. The two copies come from the same issuer.
             If a new release can’t be verified, this page keeps the last verified quarter.
           </p>
+          {status !== "verified" ? (
+            <p className="text-sm text-muted-foreground">
+              Automatic verification is currently unavailable or waiting for a check. Showing the saved verified report.
+            </p>
+          ) : null}
           <nav aria-label="Filing sources" className="flex flex-wrap gap-x-4 gap-y-2 text-sm">
             <a href={current.issuer_url} className="underline underline-offset-4">Latest Infosys release (PDF)</a>
             <a href={current.sec_url} className="underline underline-offset-4">Latest SEC filing</a>

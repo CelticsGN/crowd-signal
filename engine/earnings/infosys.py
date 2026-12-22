@@ -6,11 +6,11 @@ from dataclasses import asdict, dataclass
 from datetime import date, datetime, timedelta
 from decimal import Decimal
 from html.parser import HTMLParser
+from io import BytesIO
 import json
 import os
 from pathlib import Path
 import re
-import subprocess
 import time
 from urllib.parse import urljoin, urlsplit
 from urllib.request import Request, urlopen
@@ -113,12 +113,11 @@ class ReleaseSource:
         data = self.get(url)
         if not data.startswith(b"%PDF-"):
             raise VerificationError("Issuer release is not a PDF")
+        from pypdf import PdfReader
+
         # The first page has the management guidance and release summary.
-        result = subprocess.run(
-            ["pdftotext", "-layout", "-f", "1", "-l", "1", "-", "-"],
-            input=data, capture_output=True, check=True, timeout=10,
-        )
-        return result.stdout.decode("utf-8")
+        reader = PdfReader(BytesIO(data))
+        return reader.pages[0].extract_text()
 
 
 def discover_quarters(html: str) -> list[Quarter]:
