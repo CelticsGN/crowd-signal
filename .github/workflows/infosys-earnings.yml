@@ -1,50 +1,27 @@
-name: Refresh Infosys earnings brief
-
-on:
-  schedule:
-    - cron: "23 2,8,14,20 * * *"
-  workflow_dispatch:
-  push:
-    branches: [main]
-    paths:
-      - .github/workflows/infosys-earnings.yml
-      - engine/earnings/infosys.py
-      - scripts/dev/refresh_infosys_brief.py
-
+name: Probe official Infosys filing hosts
+on: workflow_dispatch
 permissions:
-  contents: write
-
-concurrency:
-  group: infosys-earnings-main
-  cancel-in-progress: false
-
+  contents: read
 jobs:
-  refresh:
-    if: github.ref == 'refs/heads/main'
+  probe:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 2
     steps:
-      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
-      - name: Install PDF text reader if needed
+      - name: Check public source availability
         run: |
-          if ! command -v pdftotext >/dev/null; then
-            sudo apt-get update
-            sudo apt-get install -y --no-install-recommends poppler-utils
-          fi
-      - name: Run verification tests
-        run: python3 -m unittest discover -s tests -p test_infosys_earnings.py
-      - name: Cross-check newest releases and publish changes
-        env:
-          SEC_USER_AGENT: ${{ vars.SEC_USER_AGENT }}
-        run: |
-          python3 -m scripts.dev.refresh_infosys_brief
-          if git diff --quiet -- web/data/infosys-earnings-brief.json; then
-            echo "No verified earnings changes." >> "$GITHUB_STEP_SUMMARY"
-            exit 0
-          fi
-          git config user.name 'github-actions[bot]'
-          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add web/data/infosys-earnings-brief.json
-          git commit -m 'Refresh verified Infosys earnings brief'
-          git push origin HEAD:main
-          echo "Published a verified earnings snapshot." >> "$GITHUB_STEP_SUMMARY"
+          python3 - <<'PY'
+          from urllib.request import Request, urlopen
+          from urllib.error import HTTPError
+          urls = {
+              "issuer archive": "https://www.infosys.com/investors/reports-filings/quarterly-results.html",
+              "issuer USD release": "https://www.infosys.com/investors/reports-filings/quarterly-results/2026-2027/q2/documents/ifrs-usd-press-release.pdf",
+              "SEC submissions": "https://data.sec.gov/submissions/CIK0001067491.json",
+              "SEC release": "https://www.sec.gov/Archives/edgar/data/1067491/000106749126000042/exv99w02.htm",
+          }
+          for name, url in urls.items():
+              try:
+                  with urlopen(Request(url, headers={"User-Agent": "Crowd Signal earnings notebook (https://github.com/CelticsGN/crowd-signal)"}), timeout=10) as response:
+                      print(name, response.status, response.headers.get("Content-Type"))
+              except HTTPError as exc:
+                  print(name, exc.code)
+          PY
