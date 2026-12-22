@@ -16,6 +16,8 @@ jobs:
               "issuer archive": "https://www.infosys.com/investors/reports-filings/quarterly-results.html",
               "issuer USD release": "https://www.infosys.com/investors/reports-filings/quarterly-results/2026-2027/q2/documents/ifrs-usd-press-release.pdf",
               "SEC submissions": "https://data.sec.gov/submissions/CIK0001067491.json",
+              "PR Newswire issuer feed": "https://www.prnewswire.com/news/infosys/",
+              "Known public GitHub source": "https://raw.githubusercontent.com/CelticsGN/crowd-signal/main/README.md",
               "SEC release": "https://www.sec.gov/Archives/edgar/data/1067491/000106749126000042/exv99w02.htm",
           }
           for name, url in urls.items():
@@ -23,5 +25,5 @@ jobs:
                   with urlopen(Request(url, headers={"User-Agent": "Crowd Signal earnings notebook (https://github.com/CelticsGN/crowd-signal)"}), timeout=10) as response:
                       print(name, response.status, response.headers.get("Content-Type"))
               except HTTPError as exc:
-                  print(name, exc.code)
+                  print(name, exc.code, exc.headers.get("server"), exc.headers.get("via"), exc.headers.get("content-type"), exc.read(160).decode(errors="replace"))
           PY
