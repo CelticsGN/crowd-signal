@@ -4,6 +4,19 @@ Crowd Signal helps you explore how different trader groups might react to earnin
 
 ![Crowd Signal homepage with the earnings entry point and three-step workflow](docs/images/earnings-home.png)
 
+## Infosys earnings notebook
+
+Open `/earnings/infosys` to compare the latest verified Infosys figures with the previous quarter. The scheduled **Refresh Infosys earnings brief** workflow checks the issuer’s quarter archive and the corresponding SEC 6-K exhibits every six hours. It updates the snapshot only when both copies agree on the dates, reported figures and guidance. The SEC exhibit is a filing copy of the same issuer release. Verification here means agreement between those copies.
+
+The page reads the published snapshot with up to 30 minutes of cache time and can serve the bundled verified version during an outage. A mismatch or changed document layout fails the refresh and leaves the previous snapshot in place. If required by your organization’s SEC access policy, set the optional `SEC_USER_AGENT` repository variable to your organization and contact email.
+
+For a local check, install Poppler’s `pdftotext` and run:
+
+```bash
+python -m unittest discover -s tests -p 'test_infosys_earnings.py'
+python -m scripts.dev.refresh_infosys_brief
+```
+
 ## Explore the earnings replay
 
 Open **Earnings → Open the Infosys replay** to read the pre-release brief, compare simulated trader reactions, and see the measured 60-minute result. The announcement and prices are synthetic. The example runs without credentials or a backend, and its URL can be shared.
