@@ -6,11 +6,11 @@ Crowd Signal helps you explore how different trader groups might react to earnin
 
 ## Infosys earnings notebook
 
-Open `/earnings/infosys` to compare the latest verified Infosys figures with the previous quarter. The scheduled **Refresh Infosys earnings brief** workflow checks the issuer’s quarter archive and the corresponding SEC 6-K exhibits every six hours. It updates the snapshot only when both copies agree on the dates, reported figures and guidance. The SEC exhibit is a filing copy of the same issuer release. Verification here means agreement between those copies.
+Open `/earnings/infosys` to compare the latest verified Infosys figures with the previous quarter. The FastAPI service checks the issuer’s quarter archive and corresponding SEC 6-K exhibits at startup and every six hours while the service is running. It refreshes the cached brief only when both copies agree on the dates, figures and guidance. The SEC exhibit is a filing copy of the same issuer release. Verification here means agreement between those copies.
 
-The page reads the published snapshot with up to 30 minutes of cache time and can serve the bundled verified version during an outage. A mismatch or changed document layout fails the refresh and leaves the previous snapshot in place. If required by your organization’s SEC access policy, set the optional `SEC_USER_AGENT` repository variable to your organization and contact email.
+The page checks the backend with a 30-minute cache and can serve the bundled verified version during an outage. A mismatch or changed document layout preserves the last verified report in the running backend. GitHub Actions tests the verifier offline because hosted runners received 403 responses from the sources. Set the optional backend environment variable `SEC_USER_AGENT` to your organization and SEC contact if required.
 
-For a local check, install Poppler’s `pdftotext` and run:
+For a local check, install the existing Python requirements and run:
 
 ```bash
 python -m unittest discover -s tests -p 'test_infosys_earnings.py'

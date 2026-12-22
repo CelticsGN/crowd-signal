@@ -2,12 +2,14 @@
 
 from __future__ import annotations
 
+from datetime import datetime, timezone
 import asyncio
 import logging
 
 from apscheduler.schedulers.background import BackgroundScheduler
 
 from engine.backtesting.scorer import score_pending_predictions
+from engine.earnings.cache import refresh_cached_brief
 from engine.scanner.catalyst_scanner import run_daily_scan
 
 logger = logging.getLogger(__name__)
@@ -45,6 +47,16 @@ def start_scorer_scheduler() -> BackgroundScheduler:
         minute=0,
         day_of_week="mon-fri",
         id="daily_scan_US",
+        replace_existing=True,
+    )
+    scheduler.add_job(
+        refresh_cached_brief,
+        "interval",
+        hours=6,
+        id="infosys_earnings_brief",
+        next_run_time=datetime.now(timezone.utc),
+        max_instances=1,
+        coalesce=True,
         replace_existing=True,
     )
     scheduler.start()
