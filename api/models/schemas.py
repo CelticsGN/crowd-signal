@@ -160,6 +160,7 @@ class SimulationResult(BaseModel):
         personas:         Per-persona sentiment breakdown.
         current_price:    Live price from yfinance (None if unavailable).
         volume_vs_avg:    Today's volume / 30-day avg (None if unavailable).
+        options_put_call_ratio: Put/call open interest ratio (None if unavailable).
     """
 
     ticker: str
@@ -179,6 +180,7 @@ class SimulationResult(BaseModel):
     # Live market context fields — all Optional for graceful degradation
     current_price: Optional[float] = None
     volume_vs_avg: Optional[float] = None
+    options_put_call_ratio: Optional[float] = None
 
 
 class TickerAccuracyEntry(BaseModel):

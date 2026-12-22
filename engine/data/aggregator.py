@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import asyncio
 import logging
+import math
 import re
 from typing import Optional
 
@@ -106,9 +107,10 @@ class MarketDataAggregator:
         if calls or puts:
             call_oi = sum(r.get("open_interest", 0) for r in calls)
             put_oi  = sum(r.get("open_interest", 0) for r in puts)
-            result["options_put_call_ratio"] = (
-                round(put_oi / call_oi, 4) if call_oi > 0 else None
-            )
+            if call_oi > 0 and math.isfinite(call_oi) and math.isfinite(put_oi):
+                ratio = put_oi / call_oi
+                if math.isfinite(ratio):
+                    result["options_put_call_ratio"] = round(ratio, 4)
 
         return result
 

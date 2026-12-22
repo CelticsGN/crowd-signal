@@ -109,6 +109,7 @@ def _build_simulation_response(result: dict[str, Any], request: SimulateRequest)
         verdict=verdict,
         current_price=market_context.get("current_price"),
         volume_vs_avg=market_context.get("volume_vs_avg"),
+        options_put_call_ratio=market_context.get("options_put_call_ratio"),
     )
 
 

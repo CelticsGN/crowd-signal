@@ -97,6 +97,7 @@ export type SimulateResponse = {
   verdict?: VerdictResponse | null
   current_price?: number | null
   volume_vs_avg?: number | null
+  options_put_call_ratio?: number | null
 }
 
 export type StoredSimulationRun = {
