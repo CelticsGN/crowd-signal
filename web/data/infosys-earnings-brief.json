@@ -1,0 +1,39 @@
+{
+  "ticker": "INFY.NS",
+  "current": {
+    "fiscal_year": 2027,
+    "quarter": 2,
+    "release_date": "2026-10-23",
+    "period_end": "2026-09-30",
+    "revenue_usd_mn": 5145,
+    "revenue_growth_cc_yoy_pct": "1.5",
+    "operating_margin_pct": "21",
+    "guidance_fy": 2027,
+    "revenue_guidance_low_pct": "1",
+    "revenue_guidance_high_pct": "2",
+    "margin_guidance_low_pct": "20",
+    "margin_guidance_high_pct": "22",
+    "issuer_url": "https://www.infosys.com/investors/reports-filings/quarterly-results/2026-2027/q2/documents/ifrs-usd-press-release.pdf",
+    "sec_url": "https://www.sec.gov/Archives/edgar/data/1067491/000106749126000042/0001067491-26-000042-index.htm",
+    "sec_exhibit_url": "https://www.sec.gov/Archives/edgar/data/1067491/000106749126000042/exv99w02.htm",
+    "sec_accepted_at": "2026-10-23T15:45:11+00:00"
+  },
+  "previous": {
+    "fiscal_year": 2027,
+    "quarter": 1,
+    "release_date": "2026-07-23",
+    "period_end": "2026-06-30",
+    "revenue_usd_mn": 5082,
+    "revenue_growth_cc_yoy_pct": "2.4",
+    "operating_margin_pct": "21.1",
+    "guidance_fy": 2027,
+    "revenue_guidance_low_pct": "1.5",
+    "revenue_guidance_high_pct": "3",
+    "margin_guidance_low_pct": "20",
+    "margin_guidance_high_pct": "22",
+    "issuer_url": "https://www.infosys.com/investors/reports-filings/quarterly-results/2026-2027/q1/documents/ifrs-usd-press-release.pdf",
+    "sec_url": "https://www.sec.gov/Archives/edgar/data/1067491/000106749126000034/0001067491-26-000034-index.htm",
+    "sec_exhibit_url": "https://www.sec.gov/Archives/edgar/data/1067491/000106749126000034/exv99w02.htm",
+    "sec_accepted_at": "2026-07-23T16:08:54+00:00"
+  }
+}
