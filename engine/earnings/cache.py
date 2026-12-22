@@ -6,11 +6,35 @@ import logging
 from pathlib import Path
 from threading import Lock
 from urllib.error import HTTPError
+from urllib.parse import urlsplit
 
-from engine.earnings.infosys import ReleaseSource, VerificationError, build_brief
+from engine.earnings.infosys import RESULTS_PATH, ReleaseSource, VerificationError, build_brief
 
 logger = logging.getLogger(__name__)
 _BUNDLE = Path(__file__).resolve().parents[2] / "web/data/infosys-earnings-brief.json"
+
+
+def _refresh_issue(error: Exception) -> dict:
+    if not isinstance(error, HTTPError):
+        return {"kind": "verification_failed" if isinstance(error, VerificationError) else "refresh_failed"}
+
+    # Publish fixed source labels and a status code, never a request URL,
+    # response body, headers, or credentials.
+    parts = urlsplit(error.geturl() or "")
+    if parts.hostname == "www.infosys.com":
+        if parts.path == f"{RESULTS_PATH}.html":
+            source = "issuer_archive"
+        elif parts.path.endswith(".pdf"):
+            source = "issuer_release"
+        else:
+            source = "issuer_quarter"
+    elif parts.hostname == "data.sec.gov":
+        source = "sec_submissions"
+    elif parts.hostname == "www.sec.gov":
+        source = "sec_filing"
+    else:
+        source = "unknown"
+    return {"kind": "upstream_http", "source": source, "status": error.code}
 
 
 class EarningsCache:
@@ -35,14 +59,18 @@ class EarningsCache:
                 }
         except Exception as error:
             # Keep serving the last verified figures when a source is unavailable or disagrees.
+            issue = _refresh_issue(error)
             with self._lock:
                 self._state = {
                     **self._state,
                     "refresh_status": "verification_unavailable",
                     "last_check_at": datetime.now(timezone.utc).isoformat(),
+                    "refresh_issue": issue,
                 }
-            logger.warning("infosys_refresh_failed type=%s status=%s", type(error).__name__,
-                           error.code if isinstance(error, HTTPError) else None)
+            logger.warning(
+                "infosys_refresh_failed type=%s source=%s status=%s",
+                type(error).__name__, issue.get("source"), issue.get("status"),
+            )
 
 
 _cache = EarningsCache(json.loads(_BUNDLE.read_text(encoding="utf-8")))
