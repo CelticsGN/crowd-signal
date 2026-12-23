@@ -85,6 +85,16 @@ python -m scripts.dev.run_nse_backtest --dataset /path/to/dataset.json --score-f
 
 The evaluator uses a next-minute open and an exact 60-minute close. A missing boundary candle leaves the event unscored. A missing benchmark leaves only the relative return unavailable. The tool does not fetch data or establish whether a dataset is licensed. The public-demo command only accepts the bundled synthetic fixture.
 
+## Private next-session replay
+
+The daily scorer measures a separate open-to-close window. Supply a complete NSE session calendar around the release and use prices you have permission to use for private replay. The tool reads one local JSON file and prints the results to standard output. It does not fetch or publish prices.
+
+```bash
+python -m scripts.dev.run_daily_replay /path/to/private-snapshot.json
+```
+
+The input contains `kind` (`authorized-local` or `synthetic`), `source`, `use_reference`, `ticker`, `benchmark`, `filing_url`, and a timezone-aware `cutoff`. Supply `sessions` with `opens_at` and `closes_at` timestamps, and `stock_bars` and `benchmark_bars` with rows containing `date`, `open`, and `close`. A missing bar for the exact session leaves the relevant outcome unavailable. Keep private exports and results outside the checkout.
+
 ## Repository Layout
 
 | Path | Purpose |
